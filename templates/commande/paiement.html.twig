@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement | SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/paiement.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="commande-container">
+
+    <div class="stepper">
+        <div class="step done">
+            <div class="step-circle">✓</div>
+            <span>Validation</span>
+        </div>
+        <div class="step-line active"></div>
+        <div class="step done">
+            <div class="step-circle">✓</div>
+            <span>Confirmation email</span>
+        </div>
+        <div class="step-line active"></div>
+        <div class="step active">
+            <div class="step-circle">3</div>
+            <span>Paiement</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-circle">4</div>
+            <span>Terminé</span>
+        </div>
+    </div>
+
+    <div class="commande-card">
+        <div class="commande-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+            </svg>
+            <h1>Mode de paiement</h1>
+        </div>
+
+        <div class="montant-recap">
+            <span>Montant à payer</span>
+            <span class="montant-total">{{ commande.total|number_format(2, ',', ' ') }} DT</span>
+        </div>
+
+        <p class="commande-ref">Commande n° <strong>{{ commande.reference }}</strong></p>
+
+        {{ form_start(form, {'attr': {'class': 'paiement-form'}}) }}
+
+            <div class="payment-options">
+                {% for child in form.modePaiement %}
+                    <label class="payment-option {{ loop.first ? 'recommended' : '' }}">
+                        {{ form_widget(child) }}
+                        <div class="payment-option-content">
+                            {% if child.vars.value == 'STRIPE' or child.vars.value == 'CARTE_BANCAIRE' %}
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                </svg>
+                            {% else %}
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                          d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            {% endif %}
+                            <span>{{ form_label(child) }}</span>
+                            {% if loop.first %}
+                                <span class="badge-recommande">Recommandé</span>
+                            {% endif %}
+                        </div>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <div class="secure-notice">
+                🔒 Paiement 100% sécurisé — vos données bancaires ne sont jamais stockées.
+            </div>
+
+            {# Modification : on s'assure que le bouton submit a la classe btn-payer #}
+            {{ form_widget(form.submit, { 'attr': {'class': 'btn-payer'} }) }}
+        {{ form_end(form) }}
+
+        <div class="commande-actions mt-2">
+            <a href="{{ path('app_panier') }}" class="btn-retour">← Annuler</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

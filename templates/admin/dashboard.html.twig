@@ -1,0 +1,300 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Admin – SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/dashbord.css') }}">
+    <style>
+        /* ── Cloche de notifications ─────────────────────── */
+        .notif-bell-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: var(--surface, #fff);
+            border: 1px solid var(--border, #e2e8f0);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: .85rem;
+            color: var(--text, #2d3748);
+            text-decoration: none;
+            transition: background .15s;
+        }
+        .notif-bell-btn:hover { background: var(--surface-2, #f7fafc); }
+
+        .notif-badge {
+            background: #e53e3e;
+            color: #fff;
+            font-size: .65rem;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 1px 5px;
+            min-width: 18px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* ── Bloc récap notifications dans le dash ──────── */
+        .notif-recap-list { display: flex; flex-direction: column; gap: .6rem; }
+
+        .notif-recap-item {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .65rem 1rem;
+            border-radius: 8px;
+            background: var(--surface-2, #f7fafc);
+            font-size: .88rem;
+        }
+        .notif-recap-item.type-rupture_stock    { border-left: 3px solid #e53e3e; }
+        .notif-recap-item.type-nouveau_client   { border-left: 3px solid #38a169; }
+        .notif-recap-item.type-commande_annulee { border-left: 3px solid #d69e2e; }
+
+        .notif-recap-time {
+            margin-left: auto;
+            font-size: .75rem;
+            color: var(--muted, #718096);
+            white-space: nowrap;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dash-wrapper">
+
+    <div class="dash-header">
+        <div>
+            <h1>Dashboard Admin</h1>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem;">
+            {# ── Cloche de notifications ── #}
+            <a href="{{ path('admin_notif_index') }}" class="notif-bell-btn" title="Notifications">
+                🔔
+                {% if nbNotifsNonLues > 0 %}
+                    <span class="notif-badge" id="notif-count-badge">{{ nbNotifsNonLues }}</span>
+                {% else %}
+                    <span class="notif-badge" id="notif-count-badge" style="display:none;">0</span>
+                {% endif %}
+            </a>
+            <a href="{{ path('list_produit') }}" style="font-size:.85rem; color:var(--muted); text-decoration:none;">
+                → Voir la boutique
+            </a>
+        </div>
+    </div>
+
+    <div class="dash-layout">
+        <aside class="dash-sidebar">
+            <div class="side-title">Navigation</div>
+            <a href="{{ path('admin_dashboard') }}" class="active">Tableau de bord</a>
+            <a href="{{ path('admin_app_admin_produits_index') }}">Produits</a>
+            <a href="{{ path('admin_app_admin_produits_new') }}"> Nouveau produit</a>
+            <a href="{{ path('admin_notif_index') }}" style="display:flex;align-items:center;gap:.4rem;">
+                Notifications
+                {% if nbNotifsNonLues > 0 %}
+                    <span class="notif-badge" style="position:static;">{{ nbNotifsNonLues }}</span>
+                {% endif %}
+            </a>
+            <a href="{{ path('admin_historique') }}">Historique</a>
+            <a href="{{ path('admin_stats_export_pdf') }}">Export PDF stats</a>
+            <a href="{{ path('app_logout') }}" style="color:#c53030; margin-top:.5rem;">Déconnexion</a>
+        </aside>
+
+        <div class="dash-main">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value">{{ totalProduits }}</div>
+                        <div class="stat-label">Produits</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value">{{ totalClients }}</div>
+                        <div class="stat-label">Clients</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value">{{ totalCommandes }}</div>
+                        <div class="stat-label">Commandes</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div>
+                        <div class="stat-value">{{ chiffreAffaires|number_format(0, ',', ' ') }}</div>
+                        <div class="stat-label">CA total (DT)</div>
+                    </div>
+                </div>
+            </div>
+
+            {# ── Graphiques ─────────────────────────────────────────── #}
+            <div class="charts-row">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Commandes et revenus par mois</h2>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="ventesChart"></canvas>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Répartition par statut</h2>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="statutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Répartition des commandes</h2>
+                </div>
+                <div class="statut-list">
+                    {% for statut, nb in commandesParStatut %}
+                        {% set pct = totalCommandes > 0 ? (nb / totalCommandes * 100)|round : 0 %}
+                        <div class="statut-item">
+                            <span style="min-width:90px;">{{ statut|replace({'_': ' '})|title }}</span>
+                            <div class="statut-bar-wrap">
+                                <div class="statut-bar" style="width:{{ pct }}%"></div>
+                            </div>
+                            <span class="statut-count">{{ nb }}</span>
+                        </div>
+                    {% else %}
+                        <p style="color:var(--muted); font-size:.88rem; padding:.5rem 0;">Aucune commande.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {# ── Notifications récentes (non lues) ──────────────────── #}
+            {% if dernNotifs is defined and dernNotifs is not empty %}
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>🔔 Alertes récentes</h2>
+                    <a href="{{ path('admin_notif_index') }}">Voir tout →</a>
+                </div>
+                <div class="notif-recap-list">
+                    {% for notif in dernNotifs %}
+                        <div class="notif-recap-item type-{{ notif.type.value }}">
+                            <span>{{ notif.type.icone() }}</span>
+                            <span>{{ notif.message }}</span>
+                            <span class="notif-recap-time">{{ notif.createdAt|date('d/m à H:i') }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {# ── Produits en rupture de stock ───────────────────────── #}
+            <div class="panel" style="grid-column: 1 / -1;">
+                <div class="panel-header">
+                    <h2>Produits en rupture de stock</h2>
+                    <a href="{{ path('admin_app_admin_produits_index') }}">Gérer les produits →</a>
+                </div>
+                {% if produitsRupture is empty %}
+                    <p style="padding:1.2rem; color:var(--accent-green); font-size:.88rem;">Tous les produits sont en stock</p>
+                {% else %}
+                    <div class="rupture-list">
+                        {% for produit in produitsRupture %}
+                        <div class="rupture-item">
+                            <span class="rupture-name">{{ produit.nom }}</span>
+                            <a href="{{ path('admin_app_admin_produits_edit', {id: produit.id}) }}" class="rupture-btn">
+                                Réapprovisionner
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        const ventesData = {{ ventesParMois|json_encode|raw }};
+        const statutData = {{ totauxParStatut|json_encode|raw }};
+
+        const gridColor = 'rgba(61,43,31,0.07)';
+        const tickColor = '#9c8272';
+
+        new Chart(document.getElementById('ventesChart'), {
+            data: {
+                labels: ventesData.map(r => r.mois),
+                datasets: [
+                    {
+                        type: 'bar', label: 'CA (DT)',
+                        data: ventesData.map(r => parseFloat(r.total)),
+                        backgroundColor: 'rgba(232,114,58,0.2)',
+                        borderColor: 'rgba(232,114,58,0.9)',
+                        borderWidth: 1.5, borderRadius: 6, yAxisID: 'yCA',
+                    },
+                    {
+                        type: 'line', label: 'Nb commandes',
+                        data: ventesData.map(r => parseInt(r.nb)),
+                        borderColor: 'rgba(74,124,89,0.9)',
+                        backgroundColor: 'transparent', borderWidth: 2,
+                        pointBackgroundColor: 'rgba(74,124,89,0.9)', pointRadius: 4,
+                        tension: 0.4, yAxisID: 'yNb',
+                    }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: tickColor, font: { size: 11, family: 'inherit' }, boxWidth: 12 } },
+                    tooltip: { callbacks: { label: ctx => ctx.dataset.label === 'CA (DT)' ? ` ${Number(ctx.raw).toLocaleString('fr-FR')} DT` : ` ${ctx.raw} commande(s)` } }
+                },
+                scales: {
+                    x: { ticks: { color: tickColor, font: { size: 11 } }, grid: { color: gridColor } },
+                    yCA: { position: 'left', ticks: { color: 'rgba(232,114,58,0.8)', font: { size: 11 }, callback: v => v + ' DT' }, grid: { color: gridColor } },
+                    yNb: { position: 'right', ticks: { color: 'rgba(74,124,89,0.8)', font: { size: 11 }, stepSize: 1 }, grid: { drawOnChartArea: false } }
+                }
+            }
+        });
+
+        const statutColors = {
+            'EN_ATTENTE': 'rgba(251,191,36,0.75)', 'EN_COURS': 'rgba(59,130,246,0.75)',
+            'EXPEDIEE': 'rgba(139,92,246,0.75)', 'LIVREE': 'rgba(74,124,89,0.75)', 'ANNULEE': 'rgba(220,38,38,0.75)',
+        };
+
+        new Chart(document.getElementById('statutChart'), {
+            type: 'doughnut',
+            data: {
+                labels: statutData.map(r => r.statut.replace(/_/g, ' ')),
+                datasets: [{
+                    data: statutData.map(r => parseInt(r.nb)),
+                    backgroundColor: statutData.map(r => statutColors[r.statut] || 'rgba(200,190,180,0.6)'),
+                    borderColor: '#fdf8f3', borderWidth: 2, hoverOffset: 6,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, cutout: '65%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: tickColor, font: { size: 11, family: 'inherit' }, boxWidth: 12, padding: 12 } },
+                    tooltip: { callbacks: { label: ctx => ` ${ctx.label} : ${ctx.raw} commande(s)` } }
+                }
+            }
+        });
+
+        // ── Polling : mise à jour du badge toutes les 60 secondes ────
+        async function rafraichirBadge() {
+            try {
+                const res = await fetch('{{ path('admin_notif_count') }}');
+                const data = await res.json();
+                const badge = document.getElementById('notif-count-badge');
+                if (badge) {
+                    badge.textContent = data.count;
+                    badge.style.display = data.count > 0 ? '' : 'none';
+                }
+            } catch (e) {}
+        }
+        setInterval(rafraichirBadge, 60000);
+    </script>
+{% endblock %}
+{% endblock %}

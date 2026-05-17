@@ -1,0 +1,302 @@
+/* Variables & Reset */
+:root {
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-600: #4b5563;
+    --gray-800: #1f2937;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+
+.commande-container {
+    max-width: 1280px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--gray-800);
+}
+
+/* Stepper */
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    gap: 0.5rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #9ca3af;
+}
+
+.step.active {
+    color: var(--primary);
+}
+
+.step-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.step.active .step-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+}
+
+.step-line {
+    width: 4rem;
+    height: 2px;
+    background: #e5e7eb;
+    margin: 0 0.25rem;
+}
+
+/* Carte principale */
+.commande-card {
+    background: white;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md), 0 10px 15px -3px rgb(0 0 0 / 0.05);
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.commande-header {
+    padding: 1.75rem 2rem;
+    border-bottom: 1px solid var(--gray-100);
+    background: var(--gray-50);
+}
+
+.commande-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Table responsive */
+.cart-table-wrapper {
+    overflow-x: auto;
+    padding: 0 2rem;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.cart-table th {
+    text-align: left;
+    padding: 1rem 0.5rem 1rem 0;
+    font-weight: 600;
+    color: var(--gray-600);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.cart-table td {
+    padding: 1.2rem 0.5rem 1.2rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+}
+
+.cart-table tr:last-child td {
+    border-bottom: none;
+}
+
+.text-center {
+    text-align: center;
+}
+.text-right {
+    text-align: right;
+}
+
+.produit-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.produit-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    background: var(--gray-100);
+    box-shadow: var(--shadow-sm);
+}
+
+.cart-table tfoot td {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.total-label {
+    font-size: 1rem;
+    color: var(--gray-600);
+}
+
+.total-amount {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Livraison / Récapitulatif */
+.delivery-summary {
+    margin: 1.5rem 2rem;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    border: 1px solid var(--gray-200);
+}
+
+.delivery-icon {
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.delivery-details h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.delivery-details p {
+    margin: 0.25rem 0;
+    color: var(--gray-600);
+    font-size: 0.9rem;
+}
+
+.delivery-details strong {
+    color: var(--gray-800);
+}
+
+/* Actions formulaire */
+.commande-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.75rem 2rem;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn-retour, .btn-commande {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-retour {
+    background: white;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-600);
+}
+
+.btn-retour:hover {
+    background: var(--gray-100);
+    border-color: var(--gray-300);
+    transform: translateX(-2px);
+}
+
+.btn-commande {
+    background: var(--primary);
+    border: none;
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-commande:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+}
+
+.btn-commande svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .commande-container {
+        padding: 0 1rem;
+        margin: 1rem auto;
+    }
+    .stepper {
+        gap: 0.25rem;
+    }
+    .step-line {
+        width: 1.5rem;
+    }
+    .step span {
+        font-size: 0.7rem;
+    }
+    .step-circle {
+        width: 2rem;
+        height: 2rem;
+    }
+    .cart-table-wrapper {
+        padding: 0 1rem;
+    }
+    .produit-thumb {
+        width: 40px;
+        height: 40px;
+    }
+    .commande-header, .commande-actions {
+        padding: 1rem 1.25rem;
+    }
+    .delivery-summary {
+        margin: 1rem;
+        padding: 1rem;
+    }
+    .btn-retour, .btn-commande {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .cart-table th, .cart-table td {
+        font-size: 0.8rem;
+    }
+    .total-amount {
+        font-size: 1.2rem;
+    }
+}

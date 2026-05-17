@@ -1,0 +1,203 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notifications – Admin SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/dashbord.css') }}">
+    <style>
+        .notif-bell-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .notif-badge {
+            position: absolute;
+            top: -6px; right: -8px;
+            background: #e53e3e;
+            color: #fff;
+            font-size: .65rem;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 1px 5px;
+            min-width: 18px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .notif-list { display: flex; flex-direction: column; gap: .75rem; }
+
+        .notif-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            background: var(--surface, #fff);
+            border: 1px solid var(--border, #e2e8f0);
+            transition: opacity .2s;
+        }
+        .notif-item.lue { opacity: .55; }
+
+        .notif-icone {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .notif-body { flex: 1; }
+        .notif-message { font-size: .95rem; margin-bottom: .25rem; }
+        .notif-meta {
+            font-size: .78rem;
+            color: var(--muted, #718096);
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .badge-type {
+            font-size: .72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+        }
+        .badge-rupture_stock    { background: #fed7d7; color: #c53030; }
+        .badge-nouveau_client   { background: #c6f6d5; color: #276749; }
+        .badge-commande_annulee { background: #fefcbf; color: #744210; }
+
+        .btn-lire {
+            background: none;
+            border: 1px solid var(--border, #e2e8f0);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: .78rem;
+            cursor: pointer;
+            color: var(--muted, #718096);
+            flex-shrink: 0;
+            align-self: center;
+            transition: background .15s;
+        }
+        .btn-lire:hover { background: var(--surface-2, #f7fafc); }
+
+        .notif-empty {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--muted, #718096);
+            font-size: 1rem;
+        }
+        .notif-empty span { font-size: 2.5rem; display: block; margin-bottom: .5rem; }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+        .toolbar h2 { margin: 0; font-size: 1.2rem; }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dash-wrapper">
+    <div class="dash-header">
+        <div>
+            <h1>Notifications Admin</h1>
+        </div>
+        <a href="{{ path('admin_dashboard') }}" style="font-size:.85rem; color:var(--muted); text-decoration:none;">
+            ← Retour au dashboard
+        </a>
+    </div>
+
+    <div class="dash-layout">
+        <aside class="dash-sidebar">
+            <div class="side-title">Navigation</div>
+            <a href="{{ path('admin_dashboard') }}">Tableau de bord</a>
+            <a href="{{ path('admin_app_admin_produits_index') }}">Produits</a>
+            <a href="{{ path('admin_app_admin_produits_new') }}">Nouveau produit</a>
+            <a href="{{ path('admin_notif_index') }}" class="active">
+                Notifications
+                {% if nbNonLues > 0 %}
+                    <span class="notif-badge" style="position:relative;top:auto;right:auto;margin-left:6px;">{{ nbNonLues }}</span>
+                {% endif %}
+            </a>
+            <a href="{{ path('app_logout') }}" style="color:#c53030; margin-top:.5rem;">Déconnexion</a>
+        </aside>
+
+        <div class="dash-main">
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }}" style="padding:.75rem 1rem; border-radius:8px; margin-bottom:1rem; background:#c6f6d5; color:#276749;">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+
+            <div class="panel">
+                <div class="toolbar">
+                    <h2>
+                        Toutes les notifications
+                        {% if nbNonLues > 0 %}
+                            <span class="notif-badge" style="position:relative;top:auto;right:auto;margin-left:8px; font-size:.8rem;">{{ nbNonLues }} non lues</span>
+                        {% endif %}
+                    </h2>
+                    {% if nbNonLues > 0 %}
+                        <form method="POST" action="{{ path('admin_notif_tout_lire') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('tout_lire') }}">
+                            <button type="submit" style="background:var(--primary,#4a90e2);color:#fff;border:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.85rem;">
+                                Tout marquer comme lu
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+
+                {% if notifications is empty %}
+                    <div class="notif-empty">
+                        Aucune notification pour le moment.
+                    </div>
+                {% else %}
+                    <div class="notif-list">
+                        {% for notif in notifications %}
+                            <div class="notif-item {% if notif.lu %}lue{% endif %}" id="notif-{{ notif.id }}">
+                                <div class="notif-body">
+                                    <div class="notif-message">{{ notif.message }}</div>
+                                    <div class="notif-meta">
+                                        <span class="badge-type badge-{{ notif.type.value }}">{{ notif.type.label() }}</span>
+                                        <span>{{ notif.createdAt|date('d/m/Y à H:i') }}</span>
+                                        {% if notif.lu %}
+                                            <span style="color:var(--success,#38a169);">Lue</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% if not notif.lu %}
+                                    <button class="btn-lire" onclick="marquerLue({{ notif.id }}, this)">
+                                        Marquer lue
+                                    </button>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function marquerLue(id, btn) {
+    const res = await fetch(`/admin/notifications/${id}/lire`, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const item = document.getElementById('notif-' + id);
+    item.classList.add('lue');
+    btn.remove();
+    document.querySelectorAll('[data-nb-nonlues]').forEach(el => {
+        el.textContent = data.nbNonLues;
+        el.style.display = data.nbNonLues > 0 ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

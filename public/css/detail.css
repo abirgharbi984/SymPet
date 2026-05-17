@@ -1,0 +1,223 @@
+/* ========== PAGE DÉTAIL COMMANDE ========== */
+
+.commande-container.wide {
+    max-width: 1000px;
+    margin-top: 5rem;
+    
+
+
+
+}
+
+/* En-tête de page */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius-xl, 1.5rem);
+    box-shadow: var(--shadow-sm, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}/* Conteneur des actions (identique aux autres pages) */
+.commande-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Marge top utilitaire */
+.mt-3 {
+    margin-top: 1.5rem;
+}
+
+/* Bouton retour (déjà défini, mais rappel) */
+.btn-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    background: white;
+    border: 1px solid var(--gray-200, #e5e7eb);
+    color: var(--gray-600, #4b5563);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-retour:hover {
+    background: var(--gray-100, #f3f4f6);
+    border-color: var(--gray-300, #d1d5db);
+    transform: translateX(-2px);
+}
+
+/* Sur mobile, centrage optionnel */
+@media (max-width: 640px) {
+    .commande-actions {
+        justify-content: center;
+    }
+}
+
+.text-primary {
+    color: var(--primary, #3b82f6);
+}
+
+.text-muted {
+    color: var(--gray-600, #4b5563);
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+/* Badge de statut agrandi */
+.badge-lg {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 2rem;
+}
+
+/* Grille détail : 2 colonnes pour paiement & client, article sur toute largeur */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* Cartes internes */
+.commande-card {
+    background: white;
+    border-radius: var(--radius-xl, 1.5rem);
+    box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 0.1));
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.commande-card:hover {
+    box-shadow: var(--shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.1));
+}
+
+/* Titres de section avec icône */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 1.25rem 1.5rem 0.75rem 1.5rem;
+    margin: 0;
+    border-bottom: 1px solid var(--gray-200, #e5e7eb);
+    color: var(--gray-800, #1f2937);
+}
+
+.section-title svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    stroke: var(--primary, #3b82f6);
+}
+
+/* Liste d'informations (paiement, client) */
+.info-list {
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--gray-100, #f3f4f6);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span:first-child {
+    font-weight: 500;
+    color: var(--gray-600, #4b5563);
+}
+
+.info-row span:last-child {
+    font-weight: 500;
+    color: var(--gray-800, #1f2937);
+}
+
+/* Badges de statut de paiement */
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+.badge-warning {
+    background: #fed7aa;
+    color: #92400e;
+}
+.badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Ajustement pour le tableau dans la page détail */
+.cart-table-wrapper {
+    padding: 0 1.5rem 1.5rem;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 0.75rem 0.5rem;
+}
+
+.cart-table tfoot td {
+    padding-top: 1rem;
+    font-weight: 600;
+}
+
+.mt-3 {
+    margin-top: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .full-width {
+        grid-column: span 1;
+    }
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.25rem;
+    }
+    .page-header h1 {
+        font-size: 1.4rem;
+    }
+    .section-title {
+        font-size: 1.1rem;
+        padding: 1rem 1rem 0.5rem 1rem;
+    }
+    .info-list {
+        padding: 0.5rem 1rem 1rem;
+    }
+    .cart-table-wrapper {
+        padding: 0 1rem 1rem;
+    }
+}

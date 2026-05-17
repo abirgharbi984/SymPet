@@ -1,0 +1,315 @@
+/* Variables héritées de commande.css */
+:root {
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --success: #10b981;
+    --success-light: #d1fae5;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-600: #4b5563;
+    --gray-800: #1f2937;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+body{
+    margin-top: 6rem;
+}
+
+/* Styles spécifiques à la confirmation */
+.text-center {
+    text-align: center;
+}
+
+.success-icon {
+    margin: 2rem auto 1.5rem;
+    width: 80px;
+    height: 80px;
+    background: var(--success-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-icon svg {
+    width: 48px;
+    height: 48px;
+    stroke: var(--success);
+    stroke-width: 1.8;
+}
+
+.success-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    color: var(--gray-800);
+}
+
+.success-subtitle {
+    color: var(--gray-600);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+.recap-box {
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin: 0 2rem 2rem;
+    border: 1px solid var(--gray-200);
+    text-align: left;
+}
+
+.recap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.recap-row:last-child {
+    border-bottom: none;
+}
+
+.recap-row span:first-child {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+}
+
+.recap-row strong {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.total-row {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--gray-200);
+    font-size: 1.1rem;
+}
+
+.total-row span:first-child {
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.text-primary {
+    color: var(--primary);
+    font-size: 1.25rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-warning {
+    background: #fed7aa;
+    color: #92400e;
+}
+
+.badge-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.commande-actions.centered {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-retour, .btn-commande {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-retour {
+    background: white;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-600);
+}
+
+.btn-retour:hover {
+    background: var(--gray-100);
+    border-color: var(--gray-300);
+    transform: translateX(-2px);
+}
+
+.btn-commande {
+    background: var(--primary);
+    border: none;
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-commande:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+}
+
+.btn-commande svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .recap-box {
+        margin: 0 1rem 1.5rem;
+        padding: 1rem;
+    }
+    .success-icon {
+        width: 64px;
+        height: 64px;
+    }
+    .success-icon svg {
+        width: 36px;
+        height: 36px;
+    }
+    .success-title {
+        font-size: 1.4rem;
+    }
+    .commande-actions.centered {
+        padding: 1rem 1rem 1.5rem;
+        gap: 0.75rem;
+    }
+    .btn-retour, .btn-commande {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+}
+/* Stepper avec cercles (version bleue) */
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #9ca3af; /* gris pour les étapes inactives */
+}
+
+.step.done {
+    color: #3b82f6; /* bleu pour les étapes terminées */
+}
+
+.step.active {
+    color: #3b82f6; /* bleu pour l'étape courante */
+}
+
+.step-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+/* Cercle des étapes terminées (done) */
+.step.done .step-circle {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+    box-shadow: 0 2px 6px rgba(59,130,246,0.3);
+}
+
+/* Cercle de l'étape active */
+.step.active .step-circle {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.4);
+}
+
+/* Lignes entre les étapes */
+.step-line {
+    width: 4rem;
+    height: 2px;
+    background: #e5e7eb;
+    transition: background 0.2s;
+}
+
+.step-line.active {
+    background: #3b82f6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .step-line {
+        width: 1.5rem;
+    }
+    .step-circle {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.85rem;
+    }
+    .step span {
+        font-size: 0.7rem;
+    }
+}
+.btn-annuler {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .65rem 1.4rem;
+    border: 2px solid #e53e3e;
+    border-radius: 8px;
+    background: transparent;
+    color: #e53e3e;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.btn-annuler svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-annuler:hover {
+    background: #e53e3e;
+    color: #fff;
+}

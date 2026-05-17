@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande {{ commande.reference }} | SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/detail.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="commande-container wide">
+
+    <div class="page-header">
+        <div>
+            <h1>Commande <span class="text-primary">{{ commande.reference }}</span></h1>
+            <p class="text-muted">Passée le {{ commande.createdAt|date('d/m/Y à H:i') }}</p>
+        </div>
+        <span class="badge badge-lg badge-{{ commande.statut.badgeClass }}">
+            {{ commande.statut.label }}
+        </span>
+    </div>
+
+    <div class="detail-grid">
+
+        {# Articles #}
+        <div class="commande-card full-width">
+            <h2 class="section-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                          d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                Articles commandés
+            </h2>
+            <div class="cart-table-wrapper">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th class="text-center">Qté</th>
+                            <th class="text-right">Prix unitaire</th>
+                            <th class="text-right">Sous-total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ligne in commande.lignes %}
+                        <tr>
+                            <td><strong>{{ ligne.nomProduit }}</strong></td>
+                            <td class="text-center">{{ ligne.quantite }}</td>
+                            <td class="text-right">{{ ligne.prixUnitaire|number_format(2, ',', ' ') }} DT</td>
+                            <td class="text-right">{{ ligne.sousTotal|number_format(2, ',', ' ') }} DT</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="text-right total-label">Total TTC</td>
+                            <td class="text-right total-amount">{{ commande.total|number_format(2, ',', ' ') }} DT</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        {# Paiement #}
+        <div class="commande-card">
+            <h2 class="section-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+                Paiement
+            </h2>
+            <div class="info-list">
+                <div class="info-row">
+                    <span>Mode</span>
+                    <span>{{ commande.modePaiement ? commande.modePaiement.label : '—' }}</span>
+                </div>
+
+                {% if commande.paiement %}
+                <div class="info-row">
+                    <span>Devise</span>
+                    <span>DT</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {# Client #}
+        <div class="commande-card">
+            <h2 class="section-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                Client
+            </h2>
+            <div class="info-list">
+                <div class="info-row">
+                    <span>Nom</span>
+                   <span>{{ commande.user.nom }}</span>
+                </div>
+                <div class="info-row">
+                    <span>Prénom</span>
+                    <span>{{ commande.user.prenom }}</span>
+                </div>
+                <div class="info-row">
+                    <span>Email</span>
+                    <span>{{ commande.user.email }}</span>
+                </div>
+                <div class="info-row">
+                    <span>Adresse</span>
+                    <span>{{ commande.user.adresse }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="commande-actions mt-3">
+        <a href="{{ path('commande_historique') }}" class="btn-retour">
+            ← Retour à l'historique
+        </a>
+    </div>
+
+</div>
+{% endblock %}

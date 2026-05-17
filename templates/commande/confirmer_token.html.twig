@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmation enregistrée — SymPet</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #fff5f5, #fff);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 8px 40px rgba(0,0,0,.10);
+  }
+  .icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .icon svg { width: 36px; height: 36px; color: #fff; }
+  .logo { font-size: 22px; font-weight: 800; color: #ee5a24; margin-bottom: 20px; }
+  h1 { font-size: 20px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px; }
+  p { font-size: 14px; color: #666; line-height: 1.7; margin-bottom: 8px; }
+  .countdown {
+    font-size: 13px;
+    color: #aaa;
+    margin-top: 20px;
+  }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 2px solid #eee;
+    border-top-color: #ee5a24;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">🐾 SymPet</div>
+
+  <div class="icon">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+  </div>
+
+  <h1>Commande confirmée !</h1>
+  <p>Votre commande <strong>{{ commande.reference }}</strong> a bien été confirmée.</p>
+  <p>Retournez sur l'onglet SymPet déjà ouvert pour procéder au paiement.</p>
+
+  <p class="countdown">
+    <span class="spinner"></span>
+    Cet onglet se ferme automatiquement…
+  </p>
+</div>
+
+<script>
+  // Fermer cet onglet après 2 secondes
+  // L'onglet d'attente détecte la confirmation par polling et redirige vers le paiement
+  setTimeout(function () {
+    window.close();
+  }, 5000);
+</script>
+</body>
+</html>

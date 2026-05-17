@@ -1,0 +1,200 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le produit - {{ produit.nom }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .edit-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .edit-header {
+            padding: 1.75rem 2rem 0 2rem;
+        }
+
+        .edit-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .edit-header .product-id {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        /* Image du produit en haut */
+        .product-image-wrapper {
+            text-align: center;
+            padding: 1.5rem 2rem 0 2rem;
+            border-bottom: 1px solid #eef2ff;
+        }
+
+        .product-image {
+            display: inline-block;
+            max-width: 180px;
+            max-height: 180px;
+            border-radius: 1rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            background: #f8fafc;
+            padding: 0.5rem;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            display: block;
+        }
+
+        .image-placeholder {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            gap: 0.5rem;
+        }
+
+        /* Zone du formulaire */
+        .form-area {
+            padding: 2rem;
+        }
+
+        /* Style additionnel pour les champs (renforce celui du formulaire partiel) */
+        .form-area .btn {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        .form-area .btn:hover {
+            background: #1e293b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Groupe d'actions sous le formulaire */
+        .action-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eef2ff;
+        }
+
+        .back-link {
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #0f172a;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .edit-header, .product-image-wrapper, .form-area {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+            .product-image {
+                max-width: 140px;
+            }
+            .action-links {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .form-area .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="edit-container">
+    <div class="edit-header">
+        <h1>Modifier le produit</h1>
+        <div class="product-id">Référence #{{ produit.id }}</div>
+    </div>
+
+    {# Affichage de l'image du produit en haut (avant le formulaire) #}
+    <div class="product-image-wrapper">
+        {% if produit.image %}
+            <div class="product-image">
+                <img src="{{ asset(produit.image) }}" alt="{{ produit.nom }}">
+            </div>
+        {% else %}
+            <div class="image-placeholder">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <rect x="2" y="2" width="20" height="20" rx="2.5" />
+                    <circle cx="8.5" cy="8.5" r="2.5" />
+                    <path d="m21 15-4-4-6 6-3-3-5 5" />
+                </svg>
+                <span>Aucune image pour le moment </span>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="form-area">
+        {{ include('admin_produits/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+        <div class="action-links">
+            <a href="{{ path('admin_app_admin_produits_index') }}" class="back-link">← Retour à la liste</a>
+            {{ include('admin_produits/_delete_form.html.twig') }}
+        </div>
+    </div>
+</div>
+{% endblock %}

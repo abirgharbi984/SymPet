@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes commandes | SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/historique.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="commande-container wide">
+
+    <div class="page-header">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            Mes commandes
+        </h1>
+        <a href="{{ path('list_produit') }}" class="btn-retour">Continuer mes achats</a>
+    </div>
+
+    {% if commandes is empty %}
+        <div class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <p>Vous n'avez pas encore passé de commande.</p>
+            <a href="{{ path('list_produit') }}" class="btn-commande">
+                <span>Découvrir nos produits</span>
+            </a>
+        </div>
+    {% else %}
+        <div class="commandes-list">
+            {% for commande in commandes %}
+            <div class="commande-item">
+                <div class="commande-item-header">
+                    <div>
+                        <span class="commande-ref-badge">{{ commande.reference }}</span>
+                        <span class="commande-date">{{ commande.createdAt|date('d/m/Y à H:i') }}</span>
+                    </div>
+                    <div class="commande-badges">
+                        <span class="badge badge-{{ commande.statut.badgeClass }}">
+                            {{ commande.statut.label }}
+                        </span>
+                        <span class="badge badge-{{
+                            commande.paiementStatut.value == 'PAYE' ? 'success' :
+                            (commande.paiementStatut.value == 'EN_ATTENTE' ? 'warning' : 'danger')
+                        }}">
+                            {{ commande.paiementStatut.label }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="commande-item-body">
+                    <div class="commande-lignes-preview">
+                        {% for ligne in commande.lignes|slice(0, 3) %}
+                            <span class="ligne-preview">{{ ligne.nomProduit }} ×{{ ligne.quantite }}</span>
+                        {% endfor %}
+                        {% if commande.lignes|length > 3 %}
+                            <span class="ligne-more">+{{ commande.lignes|length - 3 }} article(s)</span>
+                        {% endif %}
+                    </div>
+                    <div class="commande-item-footer">
+                        <strong class="commande-total">{{ commande.total|number_format(2, ',', ' ') }} DT</strong>
+                        <a href="{{ path('commande_detail', {id: commande.id}) }}" class="btn-detail">
+                            Voir le détail →
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

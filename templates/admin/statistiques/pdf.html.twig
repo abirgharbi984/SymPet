@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques SymPet – {{ dateGeneration|date('d/m/Y') }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 11px;
+            color: #2d3748;
+            background: #fff;
+            padding: 30px;
+        }
+
+        /* ── En-tête ──────────────────────────────────────── */
+        .header {
+            display: table;
+            width: 100%;
+            border-bottom: 3px solid #e8723a;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .header-left  { display: table-cell; vertical-align: middle; }
+        .header-right { display: table-cell; vertical-align: middle; text-align: right; }
+        .logo-title   { font-size: 22px; font-weight: bold; color: #e8723a; }
+        .logo-sub     { font-size: 10px; color: #718096; margin-top: 2px; }
+        .report-title { font-size: 14px; font-weight: bold; color: #2d3748; }
+        .report-date  { font-size: 9px; color: #718096; margin-top: 3px; }
+
+        /* ── Sections ─────────────────────────────────────── */
+        .section { margin-bottom: 18px; }
+        .section-title {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: #718096;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* ── KPI cards ────────────────────────────────────── */
+        .kpi-row  { display: table; width: 100%; border-spacing: 8px; }
+        .kpi-cell { display: table-cell; width: 25%; }
+        .kpi-card {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            text-align: center;
+        }
+        .kpi-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e8723a;
+            display: block;
+        }
+        .kpi-label { font-size: 9px; color: #718096; text-transform: uppercase; margin-top: 2px; }
+
+        /* ── Tableaux ─────────────────────────────────────── */
+        table { width: 100%; border-collapse: collapse; font-size: 10px; }
+        thead th {
+            background: #f7fafc;
+            padding: 6px 10px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 9px;
+            text-transform: uppercase;
+            color: #718096;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        tbody td { padding: 6px 10px; border-bottom: 1px solid #f0f4f8; }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:nth-child(even) td { background: #fafbfc; }
+
+        /* ── Badges statut ────────────────────────────────── */
+        .badge {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 8px;
+            font-weight: bold;
+        }
+        .badge-EN_ATTENTE    { background:#fefcbf; color:#744210; }
+        .badge-EN_COURS      { background:#bee3f8; color:#2b6cb0; }
+        .badge-EXPEDIEE      { background:#e9d8fd; color:#553c9a; }
+        .badge-LIVREE        { background:#c6f6d5; color:#276749; }
+        .badge-ANNULEE       { background:#fed7d7; color:#c53030; }
+
+        /* ── Barre progression ────────────────────────────── */
+        .bar-wrap { background:#e2e8f0; border-radius:4px; height:8px; width:100%; }
+        .bar-fill { background:#e8723a; border-radius:4px; height:8px; }
+
+        /* ── Rupture ──────────────────────────────────────── */
+        .rupture-tag {
+            display: inline-block;
+            background: #fed7d7;
+            color: #c53030;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 8px;
+        }
+
+        /* ── Pied de page ─────────────────────────────────── */
+        .footer {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+            margin-top: 20px;
+            font-size: 8px;
+            color: #a0aec0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+{# ── EN-TÊTE ──────────────────────────────────────────────────── #}
+<div class="header">
+    <div class="header-left">
+        <div class="logo-title">SymPet</div>
+        <div class="logo-sub">Rapport de statistiques</div>
+    </div>
+    <div class="header-right">
+        <div class="report-title">Rapport Statistiques Admin</div>
+        <div class="report-date">Genere le {{ dateGeneration|date('d/m/Y a H:i') }}</div>
+    </div>
+</div>
+
+{# ── KPI ───────────────────────────────────────────────────────── #}
+<div class="section">
+    <div class="section-title">Vue d'ensemble</div>
+    <div class="kpi-row">
+        <div class="kpi-cell">
+            <div class="kpi-card">
+                <span class="kpi-value">{{ totalProduits }}</span>
+                <div class="kpi-label">Produits</div>
+            </div>
+        </div>
+        <div class="kpi-cell">
+            <div class="kpi-card">
+                <span class="kpi-value">{{ totalClients }}</span>
+                <div class="kpi-label">Clients</div>
+            </div>
+        </div>
+        <div class="kpi-cell">
+            <div class="kpi-card">
+                <span class="kpi-value">{{ totalCommandes }}</span>
+                <div class="kpi-label">Commandes</div>
+            </div>
+        </div>
+        <div class="kpi-cell">
+            <div class="kpi-card">
+                <span class="kpi-value">{{ chiffreAffaires|number_format(0, ',', ' ') }}</span>
+                <div class="kpi-label">CA total (DT)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ── RÉPARTITION PAR STATUT ────────────────────────────────────── #}
+<div class="section">
+    <div class="section-title">Repartition des commandes par statut</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Statut</th>
+                <th>Nb commandes</th>
+                <th>% du total</th>
+                <th>Progression</th>
+                <th>CA (DT)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in totauxParStatut %}
+                {% set pct = totalCommandes > 0 ? (row.nb / totalCommandes * 100)|round : 0 %}
+                <tr>
+                    <td>
+                        <span class="badge badge-{{ row.statut }}">
+                            {{ row.statut|replace({'_': ' '})|title }}
+                        </span>
+                    </td>
+                    <td>{{ row.nb }}</td>
+                    <td>{{ pct }}%</td>
+                    <td style="width:120px;">
+                        <div class="bar-wrap">
+                            <div class="bar-fill" style="width:{{ pct }};"></div>
+                        </div>
+                    </td>
+                    <td>{{ row.total ? row.total|number_format(2, ',', ' ') : '0,00' }} DT</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5" style="text-align:center;color:#718096;">Aucune donnee</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{# ── VENTES PAR MOIS ───────────────────────────────────────────── #}
+<div class="section">
+    <div class="section-title">Ventes par mois (12 derniers mois)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Mois</th>
+                <th>Nb commandes</th>
+                <th>CA (DT)</th>
+                <th>CA moyen/commande</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in ventesParMois %}
+                {% set moy = row.nb > 0 ? (row.total / row.nb) : 0 %}
+                <tr>
+                    <td>{{ row.mois }}</td>
+                    <td>{{ row.nb }}</td>
+                    <td>{{ row.total|number_format(2, ',', ' ') }} DT</td>
+                    <td>{{ moy|number_format(2, ',', ' ') }} DT</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" style="text-align:center;color:#718096;">Aucune donnee</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{# ── TOP 5 PRODUITS ────────────────────────────────────────────── #}
+<div class="section">
+    <div class="section-title">Top 5 produits les plus vendus</div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Produit</th>
+                <th>Quantite vendue</th>
+                <th>CA genere (DT)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i, prod in topProduits %}
+                <tr>
+                    <td style="font-weight:bold;color:#e8723a;">{{ i + 1 }}</td>
+                    <td>{{ prod.nom }}</td>
+                    <td>{{ prod.nbVendus }}</td>
+                    <td>{{ prod.ca|number_format(2, ',', ' ') }} DT</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" style="text-align:center;color:#718096;">Aucune vente enregistree</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{# ── PRODUITS EN RUPTURE ───────────────────────────────────────── #}
+{% if produitsRupture is not empty %}
+<div class="section">
+    <div class="section-title">Produits en rupture de stock ({{ produitsRupture|length }})</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Prix (DT)</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prod in produitsRupture %}
+                <tr>
+                    <td>{{ prod.nom }}</td>
+                    <td>{{ prod.prix|number_format(2, ',', ' ') }}</td>
+                    <td><span class="rupture-tag">Rupture</span></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+{# ── PIED DE PAGE ──────────────────────────────────────────────── #}
+<div class="footer">
+    SymPet - Rapport genere automatiquement le {{ dateGeneration|date('d/m/Y a H:i') }} - Confidentiel, usage interne uniquement
+</div>
+
+</body>
+</html>

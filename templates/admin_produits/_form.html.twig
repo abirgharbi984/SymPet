@@ -1,0 +1,264 @@
+
+
+{% block stylesheets %}
+   
+    <style>
+        /* ===== BASE & FONTS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin-top: 6rem;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #eef2f5 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;}
+/* ===== FORMULAIRE ÉLÉGANT ===== */
+.form-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+}
+
+/* Style général pour tous les champs */
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Groupes de champs (div généré par Symfony) */
+.form-container div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/* Labels */
+.form-container label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e293b;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+
+/* Champs input, textarea, select */
+.form-container input,
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #0f172a;
+    background: #ffffff;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* Focus élégant */
+.form-container input:focus,
+.form-container textarea:focus,
+.form-container select:focus {
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+}
+
+/* Placeholder */
+.form-container input::placeholder,
+.form-container textarea::placeholder {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+/* Messages d'erreur */
+.form-container .form-error-message,
+.form-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.2rem 0 0;
+    font-size: 0.75rem;
+    color: #e11d48;
+}
+
+.form-container li {
+    margin-bottom: 0.2rem;
+}
+
+/* Champ en erreur */
+.form-container input.error,
+.form-container textarea.error,
+.form-container select.error {
+    border-color: #f43f5e;
+    background-color: #fff1f2;
+}
+
+/* Bouton */
+.form-container .btn {
+    background: #0f172a;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+}
+
+.form-container .btn:hover {
+    background: #1e293b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Checkbox & radio (style personnalisé optionnel) */
+.form-container input[type="checkbox"],
+.form-container input[type="radio"] {
+    width: auto;
+    margin-right: 0.5rem;
+    transform: scale(1.1);
+    vertical-align: middle;
+}
+
+.form-container .checkbox-group,
+.form-container .radio-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .form-container {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    .form-container .btn {
+        align-self: stretch;
+        text-align: center;
+    }
+}
+/* Conteneur principal */
+.form-with-image {
+    max-width: 700px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Zone de l’image */
+.form-image-preview {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eef2ff;
+}
+
+.form-image-preview img {
+    max-width: 180px;
+    max-height: 180px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background: #f8fafc;
+    padding: 0.25rem;
+}
+
+/* Style du formulaire (reprise des règles précédentes) */
+.form-with-image form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-with-image div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-with-image label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e293b;
+    text-transform: uppercase;
+}
+
+.form-with-image input,
+.form-with-image textarea,
+.form-with-image select {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.form-with-image input:focus,
+.form-with-image textarea:focus {
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+    outline: none;
+}
+
+.form-with-image .btn {
+    background: #0f172a;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: 0.2s;
+}
+
+.form-with-image .btn:hover {
+    background: #1e293b;
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .form-with-image {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    .form-with-image .btn {
+        align-self: stretch;
+        text-align: center;
+    }
+}
+</style>
+
+{% endblock %}
+
+<div class="form-with-image">
+ 
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn">{{ button_label|default('Enregistrer') }}</button>
+    {{ form_end(form) }}
+</div>

@@ -1,0 +1,348 @@
+/* ========== HISTORIQUE DES COMMANDES ========== */
+
+/* Conteneur large */
+.commande-container.wide {
+    max-width: 960px;
+}
+
+/* En-tête de page */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+
+.page-header h1 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--gray-700);
+    margin: 0;
+}
+
+.page-header h1 svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--primary);
+    stroke-width: 1.5;
+}
+
+.page-header .btn-retour {
+    background: white;
+    border: 1px solid var(--gray-200);
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.page-header .btn-retour:hover {
+    background: var(--gray-100);
+    border-color: var(--gray-300);
+}
+
+/* État vide */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--gray-100);
+    border-radius: 1.5rem;
+    margin: 2rem 0;
+}
+
+.empty-state svg {
+    width: 80px;
+    height: 80px;
+    stroke: var(--gray-500);
+    stroke-width: 1;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.empty-state p {
+    color: var(--gray-500);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.empty-state .btn-commande {
+    display: inline-flex;
+    background: var(--primary);
+    color: white;
+    padding: 0.7rem 1.6rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Liste des commandes */
+.commandes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.commande-item {
+    background: white;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.commande-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.commande-item-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: var(--gray-100);
+    border-radius: 1.25rem 1.25rem 0 0;
+    gap: 0.75rem;
+}
+
+.commande-ref-badge {
+    font-family: monospace;
+    font-weight: 600;
+    background: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    color: var(--gray-700);
+    border: 1px solid var(--gray-200);
+}
+
+.commande-date {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    margin-left: 0.5rem;
+}
+
+.commande-badges {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.commande-item-body {
+    padding: 1rem 1.5rem 1.25rem;
+}
+
+.commande-lignes-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+    align-items: center;
+}
+
+.ligne-preview {
+    font-size: 0.85rem;
+    background: var(--gray-100);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    color: var(--gray-700);
+}
+
+.ligne-more {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    font-style: italic;
+}
+
+.commande-item-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.commande-total {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.btn-detail {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+    font-size: 0.9rem;
+}
+
+.btn-detail:hover {
+    gap: 0.6rem;
+    color: var(--primary-dark);
+}
+
+/* Responsive historique */
+@media (max-width: 640px) {
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .page-header h1 {
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .commande-item-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .commande-item-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .commande-total {
+        font-size: 1.1rem;
+    }
+    
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+}
+/* ========== TABLEAU DU PANIER / VALIDATION ========== */
+
+.cart-table-wrapper {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.cart-table th {
+    text-align: left;
+    padding: 1rem 0.5rem 0.75rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.cart-table td {
+    padding: 1rem 0.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.produit-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Style principal pour les miniatures produits */
+.produit-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    background: var(--gray-100);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.produit-thumb:hover {
+    transform: scale(1.02);
+}
+
+.cart-table tfoot td {
+    padding-top: 1rem;
+    font-weight: 600;
+    border-bottom: none;
+}
+
+.total-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.total-amount {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Bloc livraison */
+.livraison-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--gray-100);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    margin: 1.5rem 0;
+}
+
+.livraison-info svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--primary);
+    stroke-width: 1.5;
+}
+
+.livraison-info div {
+    font-size: 0.9rem;
+    color: var(--gray-700);
+}
+
+.livraison-info div strong {
+    color: var(--primary-dark);
+}
+
+/* Responsive : adapter les images sur mobile */
+@media (max-width: 640px) {
+    .produit-thumb {
+        width: 48px;
+        height: 48px;
+        border-radius: 0.5rem;
+    }
+    
+    .produit-info {
+        gap: 0.6rem;
+    }
+    
+    .cart-table th,
+    .cart-table td {
+        padding: 0.75rem 0.3rem;
+        font-size: 0.8rem;
+    }
+    
+    .total-amount {
+        font-size: 1rem;
+    }
+}

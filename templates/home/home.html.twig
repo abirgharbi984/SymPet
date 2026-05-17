@@ -1,0 +1,226 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SymPet – La boutique de vos animaux adorés{% endblock %}
+
+{% block body %}
+
+<section class="hero">
+
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+
+    <div class="hero-text">
+        <div class="hero-badge">
+            <div class="badge-dot"></div>
+            Livraison gratuite dès 30 DT
+        </div>
+
+        <h1>Tout ce que votre <span>animal</span> mérite 🐾</h1>
+
+        <p class="hero-sub">
+            Nourriture premium, accessoires tendance et produits de soin —
+            tout pour le bonheur de vos compagnons à quatre pattes.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ path('app_boutique') }}" class="btn-primary">Découvrir la boutique →</a>
+            <a href="{{ path('app_about') }}" class="btn-outline">Notre histoire</a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Produits disponibles</div>
+            </div>
+            <div>
+                <div class="stat-num">2K+</div>
+                <div class="stat-label">Clients satisfaits</div>
+            </div>
+            <div>
+                <div class="stat-num">4.9★</div>
+                <div class="stat-label">Note moyenne</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-cards-stack">
+            <div class="hero-card hc1">
+                <div class="card-emoji">🐶</div>
+                <div class="card-label"><p>Croquettes Chien</p><span>Nourriture premium</span></div>
+            </div>
+            <div class="hero-card hc2">
+                <div class="card-emoji">🐱</div>
+                <div class="card-label"><p>Litière Chat</p><span>Hygiène &amp; confort</span></div>
+            </div>
+            <div class="hero-card hc3">
+                <div class="card-emoji">🐦</div>
+                <div class="card-label"><p>Graines Oiseaux</p><span>Nutrition naturelle</span></div>
+            </div>
+            <div class="floating-badge fb1">🚚 Livraison express</div>
+            <div class="floating-badge fb2">⭐ Qualité garantie</div>
+            <div class="floating-badge fb3">💊 Vitamines incluses</div>
+        </div>
+    </div>
+
+</section>
+
+<section class="categories reveal">
+    <div class="section-tag">Explorer par animal</div>
+    <div class="section-title">Toutes les espèces,<br>tous les besoins</div>
+    <div class="cat-grid">
+        <a href="{{ path('app_boutique') }}?cat=chiens" class="cat-card reveal">
+            <div class="cat-emoji">🐶</div>
+            <div class="cat-name">Chiens</div>
+            <div class="cat-count">120 produits</div>
+        </a>
+        <a href="{{ path('app_boutique') }}?cat=chats" class="cat-card reveal">
+            <div class="cat-emoji">🐱</div>
+            <div class="cat-name">Chats</div>
+            <div class="cat-count">98 produits</div>
+        </a>
+        <a href="{{ path('app_boutique') }}?cat=oiseaux" class="cat-card reveal">
+            <div class="cat-emoji">🐦</div>
+            <div class="cat-name">Oiseaux</div>
+            <div class="cat-count">65 produits</div>
+        </a>
+        <a href="{{ path('app_boutique') }}?cat=poissons" class="cat-card reveal">
+            <div class="cat-emoji">🐟</div>
+            <div class="cat-name">Poissons</div>
+            <div class="cat-count">54 produits</div>
+        </a>
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="products-header">
+        <div>
+            <div class="section-tag">Sélection du moment</div>
+            <div class="section-title">Produits populaires</div>
+        </div>
+        <a href="{{ path('app_boutique') }}" class="btn-outline">Voir tout →</a>
+    </div>
+
+    <div class="products-grid">
+
+        <div class="product-card reveal">
+            <div class="product-img" style="background:#FFF3EB;">
+                <span class="product-badge">Nouveau</span>🦴
+            </div>
+            <div class="product-info">
+                <div class="product-cat">Chien · Alimentation</div>
+                <div class="product-name">Croquettes Royal Premium</div>
+                <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(148 avis)</span>
+                </div>
+                <div class="product-footer">
+                    <div><span class="price">28,50 DT</span> <span class="price-old">35 DT</span></div>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card reveal">
+            <div class="product-img" style="background:#EBF5EE;">🐱</div>
+            <div class="product-info">
+                <div class="product-cat">Chat · Accessoire</div>
+                <div class="product-name">Griffoir Luxe Design</div>
+                <div class="product-rating">
+                    <span class="stars">★★★★☆</span>
+                    <span class="rating-count">(83 avis)</span>
+                </div>
+                <div class="product-footer">
+                    <div><span class="price">19,90 DT</span></div>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card reveal">
+            <div class="product-img" style="background:#FDF3F0;">
+                <span class="product-badge" style="background:var(--accent-green);">Best-seller</span>🐟
+            </div>
+            <div class="product-info">
+                <div class="product-cat">Poisson · Alimentation</div>
+                <div class="product-name">Flocons Tropicaux Bio</div>
+                <div class="product-rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">(212 avis)</span>
+                </div>
+                <div class="product-footer">
+                    <div><span class="price">12,00 DT</span></div>
+                    <button class="add-btn">+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="why reveal">
+    <div class="section-tag">Pourquoi SymPet ?</div>
+    <div class="section-title">Une boutique qui aime<br>vos animaux autant que vous</div>
+    <div class="why-grid">
+        <div class="why-card reveal">
+            <div class="why-icon">🚚</div>
+            <h3>Livraison rapide</h3>
+            <p>Recevez vos commandes en 24–48h partout en Tunisie. Livraison gratuite dès 30 DT d'achat.</p>
+        </div>
+        <div class="why-card reveal">
+            <div class="why-icon">🌿</div>
+            <h3>Produits certifiés</h3>
+            <p>Tous nos produits sont sélectionnés par des vétérinaires et testés pour la sécurité de vos animaux.</p>
+        </div>
+        <div class="why-card reveal">
+            <div class="why-icon">💬</div>
+            <h3>Support expert</h3>
+            <p>Notre équipe de passionnés est disponible 7j/7 pour vous conseiller sur les meilleurs produits.</p>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials reveal">
+    <div style="text-align:center; margin-bottom:1rem;">
+        <div class="section-tag">Ils nous font confiance</div>
+        <div class="section-title">Ce que disent nos clients</div>
+    </div>
+    <div class="testi-grid">
+        <div class="testi-card reveal">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Mon chien Toby adore les nouvelles croquettes ! La qualité est vraiment supérieure à ce que je trouvais avant.</p>
+            <div class="testi-author">
+                <div class="testi-avatar">😊</div>
+                <div><div class="testi-name">Sonia B.</div><div class="testi-pet">Propriétaire d'un Labrador</div></div>
+            </div>
+        </div>
+        <div class="testi-card reveal">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Le griffoir pour ma chatte est magnifique et solide. Elle l'adore ! Le site est très facile à utiliser.</p>
+            <div class="testi-author">
+                <div class="testi-avatar">🤩</div>
+                <div><div class="testi-name">Amine K.</div><div class="testi-pet">Propriétaire de 2 chats</div></div>
+            </div>
+        </div>
+        <div class="testi-card reveal">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">Excellent service client ! Ils m'ont aidé à choisir la bonne nourriture pour mes poissons tropicaux.</p>
+            <div class="testi-author">
+                <div class="testi-avatar">🐠</div>
+                <div><div class="testi-name">Fatma T.</div><div class="testi-pet">Aquariophile passionnée</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="newsletter reveal">
+    <div class="section-tag" style="color:rgba(255,255,255,.7);">Restez informé</div>
+    <div class="section-title">Rejoignez la famille SymPet 🐾</div>
+    <p>Recevez les meilleures offres, conseils vétérinaires et nouveautés directement dans votre boîte mail.</p>
+    <div class="nl-form">
+        <input type="email" placeholder="votre@email.com">
+        <button>S'abonner gratuitement</button>
+    </div>
+</section>
+{% include 'components/footer.html.twig' %}
+{% endblock %}

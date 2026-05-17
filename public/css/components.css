@@ -1,0 +1,38 @@
+.btn-primary { display:inline-flex; align-items:center; gap:10px; background:var(--accent-orange); color:#fff; padding:.9rem 2rem; border-radius:50px; font-weight:600; font-size:.95rem; text-decoration:none; border:none; cursor:pointer; transition:transform .2s,box-shadow .2s; box-shadow:0 8px 30px rgba(232,114,58,.35); }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(232,114,58,.45); }
+    .btn-outline  { display:inline-flex; align-items:center; gap:10px; background:transparent; color:var(--warm-brown); padding:.9rem 2rem; border-radius:50px; font-weight:600; font-size:.95rem; text-decoration:none; cursor:pointer; border:2px solid var(--border); transition:border-color .2s,color .2s; }
+    .btn-outline:hover { border-color:var(--warm-brown); }
+
+    .section-tag   { font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-orange); margin-bottom:.8rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,3vw,3rem); font-weight:900; line-height:1.15; color:var(--warm-brown); }
+    .section-sub   { color:var(--muted); font-size:1.05rem; line-height:1.7; max-width:520px; margin-top:.8rem; }
+
+    .product-card        { background:var(--card-bg); border-radius:24px; overflow:hidden; border:1px solid var(--border); transition:transform .25s,box-shadow .25s; position:relative; }
+    .product-card:hover  { transform:translateY(-6px); box-shadow:0 24px 60px rgba(61,43,31,.12); }
+    .product-img         { height:220px; display:flex; align-items:center; justify-content:center; font-size:5rem; position:relative; }
+    .product-badge       { position:absolute; top:12px; left:12px; background:var(--accent-orange); color:#fff; font-size:.72rem; font-weight:700; letter-spacing:.06em; padding:.3rem .7rem; border-radius:50px; text-transform:uppercase; }
+    .product-info        { padding:1.4rem; }
+    .product-cat         { font-size:.75rem; color:var(--accent-green); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+    .product-name        { font-weight:700; font-size:1.05rem; margin:.4rem 0; }
+    .product-rating      { display:flex; gap:2px; font-size:.85rem; }
+    .stars               { color:#F5A623; }
+    .rating-count        { color:var(--muted); font-size:.78rem; margin-left:6px; }
+    .product-footer      { display:flex; align-items:center; justify-content:space-between; margin-top:1rem; }
+    .price               { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--warm-brown); }
+    .price-old           { text-decoration:line-through; color:var(--muted); font-size:.85rem; }
+    .add-btn             { width:42px; height:42px; background:var(--warm-brown); color:#fff; border:none; border-radius:50%; font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s,transform .2s; }
+    .add-btn:hover       { background:var(--accent-orange); transform:scale(1.1); }
+
+    .form-group                  { margin-bottom:1.4rem; }
+    .form-group label            { display:block; font-weight:600; font-size:.88rem; margin-bottom:.5rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea         { width:100%; padding:.85rem 1rem; border:1.5px solid var(--border); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:.95rem; background:var(--cream); color:var(--warm-brown); transition:border-color .2s; outline:none; resize:none; }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus     { border-color:var(--accent-orange); }
+    .form-row                    { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+    .scroll-top         { position:fixed; bottom:2rem; right:2rem; width:48px; height:48px; background:var(--warm-brown); color:var(--cream); border:none; border-radius:50%; font-size:1.2rem; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(61,43,31,.25); transition:background .2s,transform .2s; z-index:99; }
+    .scroll-top.visible { display:flex; }
+    .scroll-top:hover   { background:var(--accent-orange); transform:translateY(-3px); }

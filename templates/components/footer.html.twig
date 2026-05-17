@@ -1,0 +1,51 @@
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="{{ path('app_home') }}" class="logo">
+                <div class="logo-icon">🐾</div>
+                SymPet
+            </a>
+            <p>La boutique en ligne dédiée au bonheur de vos animaux de compagnie. Qualité, confiance et passion.</p>
+            <div class="social-links" style="margin-top:1.2rem;">
+                <a class="social-btn" href="#" aria-label="Facebook">📘</a>
+                <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+                <a class="social-btn" href="#" aria-label="Twitter">🐦</a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                <li><a href="{{ path('app_boutique') }}">Boutique</a></li>
+                <li><a href="{{ path('app_about') }}">À propos</a></li>
+                <li><a href="{{ path('app_contact') }}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Catégories</h4>
+            <ul>
+                <li><a href="{{ path('app_boutique') }}?cat=chiens">Chiens</a></li>
+                <li><a href="{{ path('app_boutique') }}?cat=chats">Chats</a></li>
+                <li><a href="{{ path('app_boutique') }}?cat=oiseaux">Oiseaux</a></li>
+                <li><a href="{{ path('app_boutique') }}?cat=poissons">Poissons</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Aide</h4>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Livraison</a></li>
+                <li><a href="#">Retours</a></li>
+                <li><a href="#">Confidentialité</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© {{ "now"|date("Y") }} SymPet — Tous droits réservés</span>
+        <span>Fait avec ❤️ pour vos animaux</span>
+    </div>
+</footer>

@@ -1,0 +1,215 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}En attente de confirmation | SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/commande.css') }}">
+    <style>
+        .attente-wrapper {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .attente-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: #fff3cd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .attente-icon svg {
+            width: 44px;
+            height: 44px;
+            color: #f59e0b;
+        }
+        .attente-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+        .attente-subtitle {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+        .attente-email {
+            display: inline-block;
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 28px;
+        }
+        .attente-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 360px;
+            margin: 0 auto 32px;
+            text-align: left;
+        }
+        .attente-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+        .attente-step .num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .attente-note {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 16px;
+        }
+        .attente-ref {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 24px;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50%       { transform: scale(1.08); opacity: 0.85; }
+        }
+        .attente-icon { animation: pulse 2s ease-in-out infinite; }
+
+        .polling-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 24px;
+        }
+        .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #ee5a24;
+            animation: blink 1.4s ease-in-out infinite;
+        }
+        .dot:nth-child(2) { animation-delay: .2s; }
+        .dot:nth-child(3) { animation-delay: .4s; }
+        @keyframes blink {
+            0%, 80%, 100% { opacity: 0.2; transform: scale(.8); }
+            40%            { opacity: 1;   transform: scale(1); }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="commande-container">
+
+    <div class="stepper">
+        <div class="step done">
+            <div class="step-circle">✓</div>
+            <span>Validation</span>
+        </div>
+        <div class="step-line active"></div>
+        <div class="step active">
+            <div class="step-circle">2</div>
+            <span>Confirmation email</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-circle">3</div>
+            <span>Paiement</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-circle">4</div>
+            <span>Terminé</span>
+        </div>
+    </div>
+
+    <div class="commande-card">
+        <div class="attente-wrapper">
+
+            <div class="attente-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+            </div>
+
+            <h1 class="attente-title">Un email vous a été envoyé !</h1>
+
+            <p class="attente-ref">Commande n° <strong>{{ commande.reference }}</strong></p>
+
+            <div class="attente-email">
+                📧 {{ commande.user.email }}
+            </div>
+
+            <p class="attente-subtitle">
+                Pour accéder au paiement, veuillez cliquer sur le bouton<br>
+                <strong>« Procéder au paiement »</strong> dans l'email que vous venez de recevoir.
+            </p>
+
+            <div class="attente-steps">
+                <div class="attente-step">
+                    <span class="num">1</span>
+                    <span>Ouvrez votre boîte mail</span>
+                </div>
+                <div class="attente-step">
+                    <span class="num">2</span>
+                    <span>Trouvez l'email de SymPet concernant votre commande <strong>{{ commande.reference }}</strong></span>
+                </div>
+                <div class="attente-step">
+                    <span class="num">3</span>
+                    <span>Cliquez sur <strong>« Procéder au paiement »</strong> — cet onglet se mettra à jour automatiquement</span>
+                </div>
+            </div>
+
+            <p class="attente-note">
+                Vous n'avez pas reçu l'email ? Vérifiez votre dossier spam.<br>
+                Si le problème persiste, contactez-nous avec la référence <strong>{{ commande.reference }}</strong>.
+            </p>
+
+            <div class="polling-indicator">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                En attente de votre confirmation…
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+  const paiementUrl = "{{ path('commande_paiement', {id: commande.id}) }}";
+  const statutUrl   = "{{ path('commande_statut_confirmation', {id: commande.id}) }}";
+
+  const interval = setInterval(async function () {
+    try {
+      const res  = await fetch(statutUrl, { credentials: 'same-origin' });
+      const data = await res.json();
+      if (data.confirme) {
+        clearInterval(interval);
+        window.location.href = paiementUrl;
+      }
+    } catch (e) {
+      // Silencieux — on réessaie au prochain intervalle
+    }
+  }, 3000);
+</script>
+{% endblock %}

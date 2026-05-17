@@ -1,0 +1,248 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Historique des commandes – Admin SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/dashbord.css') }}">
+    <style>
+        .filtres-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            align-items: flex-end;
+            background: #fff;
+            border: 1px solid var(--border, #e2e8f0);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        .filtres-bar label {
+            display: flex;
+            flex-direction: column;
+            font-size: .78rem;
+            color: var(--muted, #718096);
+            gap: 3px;
+        }
+        .filtres-bar input,
+        .filtres-bar select {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: .85rem;
+            min-width: 140px;
+        }
+        .btn-filtre {
+            background: var(--primary, #4a90e2);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 16px;
+            font-size: .85rem;
+            cursor: pointer;
+            align-self: flex-end;
+        }
+        .btn-reset {
+            background: none;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: .82rem;
+            cursor: pointer;
+            color: var(--muted, #718096);
+            align-self: flex-end;
+            text-decoration: none;
+        }
+        .hist-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .88rem;
+        }
+        .hist-table th {
+            background: var(--surface-2, #f7fafc);
+            padding: .65rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: .78rem;
+            color: var(--muted, #718096);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .hist-table td {
+            padding: .75rem 1rem;
+            border-bottom: 1px solid #f0f4f8;
+            vertical-align: middle;
+        }
+        .hist-table tr:last-child td { border-bottom: none; }
+        .hist-table tr:hover td { background: #fdf8f3; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-EN_ATTENTE    { background:#fefcbf; color:#744210; }
+        .badge-EN_COURS      { background:#bee3f8; color:#2b6cb0; }
+        .badge-EXPEDIEE      { background:#e9d8fd; color:#553c9a; }
+        .badge-LIVREE        { background:#c6f6d5; color:#276749; }
+        .badge-ANNULEE       { background:#fed7d7; color:#c53030; }
+
+        .total-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .75rem 1.25rem;
+            background: var(--surface-2, #f7fafc);
+            border-top: 1px solid #e2e8f0;
+            font-size: .88rem;
+        }
+        .total-bar strong { font-size: 1rem; color: var(--primary, #4a90e2); }
+
+        .btn-pdf {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: #e53e3e;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: .85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .btn-pdf:hover { background: #c53030; }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--muted, #718096);
+        }
+        .empty-state span { font-size: 2.5rem; display: block; margin-bottom: .5rem; }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dash-wrapper">
+    <div class="dash-header">
+        <h1>Historique des commandes</h1>
+        <a href="{{ path('admin_stats_export_pdf') }}" class="btn-pdf">
+            Exporter les statistiques PDF
+        </a>
+    </div>
+
+    <div class="dash-layout">
+        <aside class="dash-sidebar">
+            <div class="side-title">Navigation</div>
+            <a href="{{ path('admin_dashboard') }}">Tableau de bord</a>
+            <a href="{{ path('admin_app_admin_produits_index') }}">Produits</a>
+            <a href="{{ path('admin_app_admin_produits_new') }}">Nouveau produit</a>
+            <a href="{{ path('admin_historique') }}" class="active">Historique</a>
+            <a href="#">
+                Notifications
+                {% if nbNotifsNonLues is defined and nbNotifsNonLues > 0 %}
+                    <span style="background:#e53e3e;color:#fff;font-size:.65rem;padding:1px 5px;border-radius:999px;margin-left:4px;">{{ nbNotifsNonLues }}</span>
+                {% endif %}
+            </a>
+            <a href="{{ path('app_logout') }}" style="color:#c53030;margin-top:.5rem;">Déconnexion</a>
+        </aside>
+
+        <div class="dash-main">
+
+            {# ── Filtres ─────────────────────────────────────────── #}
+            <form method="GET" action="{{ path('admin_historique') }}">
+                <div class="filtres-bar">
+                    <label>
+                        Recherche (ref / email)
+                        <input type="text" name="q" value="{{ filtres.recherche }}" placeholder="CMD-XXXX ou client@...">
+                    </label>
+                    <label>
+                        Statut
+                        <select name="statut">
+                            <option value="">Tous</option>
+                            {% for s in statuts %}
+                                <option value="{{ s.value }}" {% if filtres.statut == s.value %}selected{% endif %}>
+                                    {{ s.value|replace({'_': ' '})|title }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label>
+                        Du
+                        <input type="date" name="date_debut" value="{{ filtres.dateDebut }}">
+                    </label>
+                    <label>
+                        Au
+                        <input type="date" name="date_fin" value="{{ filtres.dateFin }}">
+                    </label>
+                    <button type="submit" class="btn-filtre">Filtrer</button>
+                    <a href="{{ path('admin_historique') }}" class="btn-reset">✕ Réinitialiser</a>
+                </div>
+            </form>
+
+            {# ── Tableau ─────────────────────────────────────────── #}
+            <div class="panel" style="padding:0;overflow:hidden;">
+                {% if commandes is empty %}
+                    <div class="empty-state">
+                        Aucune commande trouvée avec ces filtres.
+                    </div>
+                {% else %}
+                    <div style="overflow-x:auto;">
+                        <table class="hist-table">
+                            <thead>
+                                <tr>
+                                    <th>Référence</th>
+                                    <th>Client</th>
+                                    <th>Date</th>
+                                    <th>Articles</th>
+                                    <th>Total</th>
+                                    <th>Statut</th>
+                                    <th>Paiement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cmd in commandes %}
+                                <tr>
+                                    <td><strong>{{ cmd.reference }}</strong></td>
+                                    <td>{{ cmd.user_email }}</td>
+                                    <td style="white-space:nowrap;">
+                                        {{ cmd.created_at|date('d/m/Y H:i') }}
+                                    </td>
+                                    <td>
+                                        {% for ligne in cmd.lignes %}
+                                            <div style="font-size:.8rem;color:var(--muted);">
+                                                {{ ligne.nom_produit }} × {{ ligne.quantite }}
+                                            </div>
+                                        {% endfor %}
+                                    </td>
+                                    <td style="font-weight:600;white-space:nowrap;">
+                                        {{ cmd.total|number_format(2, ',', ' ') }} DT
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-{{ cmd.statut }}">
+                                            {{ cmd.statut|replace({'_': ' '})|title }}
+                                        </span>
+                                    </td>
+                                    <td style="font-size:.78rem;color:var(--muted);">
+                                        {{ cmd.mode_paiement ? cmd.mode_paiement|replace({'_': ' '})|title : '—' }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="total-bar">
+                        <span>{{ commandes|length }} commande(s) trouvée(s)</span>
+                        <span>Total filtré : <strong>{{ totalFiltre|number_format(2, ',', ' ') }} DT</strong></span>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

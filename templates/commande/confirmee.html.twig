@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande confirmée | SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/commande.css') }}">
+   
+    {# <link rel="stylesheet" href="{{ asset('css/confirmation.css') }}"> #}
+{% endblock %}
+
+{% block body %}
+<div class="commande-container">
+
+    <div class="stepper">
+        <div class="step done"><div class="step-circle">✓</div><span>Validation</span></div>
+        <div class="step-line active"></div>
+        <div class="step done"><div class="step-circle">✓</div><span>Confirmation email</span></div>
+        <div class="step-line active"></div>
+        <div class="step done"><div class="step-circle">✓</div><span>Paiement</span></div>
+        <div class="step-line active"></div>
+        <div class="step active"><div class="step-circle">4</div><span>Terminé</span></div>
+    </div>
+
+    <div class="commande-card text-center">
+
+        <div class="success-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+
+        <h1 class="success-title">Commande confirmée !</h1>
+        <p class="success-subtitle">
+            Merci pour votre commande. Vous recevrez un suivi à<br>
+            <strong>{{ commande.user.email }}</strong>
+        </p>
+
+        <div class="recap-box">
+            <div class="recap-row">
+                <span>Référence</span>
+                <strong>{{ commande.reference }}</strong>
+            </div>
+            <div class="recap-row">
+                <span>Date</span>
+                <span>{{ commande.createdAt|date('d/m/Y à H:i') }}</span>
+            </div>
+            <div class="recap-row">
+                <span>Statut</span>
+                
+                <span class="badge badge-success">
+                    {{ commande.statut.label ?? 'Confirmée' }}
+                </span>
+            </div>
+            <div class="recap-row">
+                <span>Paiement</span>
+                <span>{{ commande.modePaiement ? commande.modePaiement.label : '—' }}</span>
+            </div>
+            <div class="recap-row total-row">
+                <span>Total TTC</span>
+                <strong class="text-primary">{{ commande.total|number_format(2, ',', ' ') }} DT</strong>
+            </div>
+        </div>
+
+        <div class="commande-actions centered">
+    <a href="{{ path('commande_detail', {id: commande.id}) }}" class="btn-retour">
+        Voir le détail
+    </a>
+
+    <a href="{{ path('list_produit') }}" class="btn-commande">
+        <span>Continuer mes achats</span>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+    </a>
+
+    {% if commande.statut.value in ['en_attente', 'EN_COURS'] %}
+    <form method="post"
+          action="{{ path('commande_annuler', {id: commande.id}) }}"
+          onsubmit="return confirm('Voulez-vous vraiment annuler cette commande ?')">
+        <input type="hidden" name="_token"
+               value="{{ csrf_token('annuler_commande_' ~ commande.id) }}">
+        <button type="submit" class="btn-annuler">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            <span>Annuler la commande</span>
+        </button>
+    </form>
+    {% endif %}
+</div>
+    </div>
+</div>
+{% endblock %}

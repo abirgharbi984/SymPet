@@ -1,0 +1,310 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail produit - {{ produit.nom }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* ===== BASE & FONTS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin-top: 6rem;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #eef2f5 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Conteneur principal */
+        .product-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Grille 2 colonnes */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        /* ===== PARTIE GAUCHE : IMAGE ===== */
+        .product-image {
+            background: #fafcff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-right: 1px solid #eef2ff;
+            min-height: 400px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .product-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .image-placeholder {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-align: center;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* ===== PARTIE DROITE : INFOS ===== */
+        .product-info {
+            padding: 2rem 2rem 2rem 2rem;
+            background: #ffffff;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eef2ff;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .badge-stock {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-promo {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .detail-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0f172a;
+            background: #f8fafc;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            display: inline-block;
+            width: auto;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            background: none;
+            padding: 0;
+            display: block;
+        }
+
+        .description {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+            line-height: 1.6;
+            color: #334155;
+        }
+
+        /* Actions */
+        .actions {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eef2ff;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .btn-back {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-edit {
+            background: #eef2ff;
+            color: #1e40af;
+        }
+
+        .btn-edit:hover {
+            background: #e0e7ff;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-delete:hover {
+            background: #fecaca;
+        }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+        }
+
+        /* Suppression du style tableau par défaut */
+        .table {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-image {
+                border-right: none;
+                border-bottom: 1px solid #eef2ff;
+                padding: 1.5rem;
+            }
+            .product-info {
+                padding: 1.5rem;
+            }
+            .product-title {
+                font-size: 1.5rem;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="product-container">
+    <div class="product-grid">
+        <!-- Colonne gauche : image -->
+        <div class="product-image">
+            {% if produit.image %}
+                <img src="{{ asset(produit.image) }}" alt="{{ produit.nom }}" class="produit-image">
+            {% else %}
+                <div class="image-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="2" width="20" height="20" rx="2.5" />
+                        <circle cx="8.5" cy="8.5" r="2.5" />
+                        <path d="m21 15-4-4-6 6-3-3-5 5" />
+                    </svg>
+                    <span>Aucune image pour le moment </span>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Colonne droite : informations détaillées -->
+        <div class="product-info">
+            <h1 class="product-title">{{ produit.nom }}</h1>
+            
+            <div class="product-meta">
+                <span class="badge">Réf : {{ produit.id }}</span>
+                <span class="badge badge-stock"> Stock : {{ produit.stock }}</span>
+                {% if produit.promo %}
+                    <span class="badge badge-promo">🔥 -{{ produit.promo }}% promo</span>
+                {% endif %}
+            </div>
+
+            <div class="detail-group">
+                <div class="detail-label">Prix</div>
+                <div class="detail-value price">{{ produit.prix|number_format(2, ',', ' ') }} DT</div>
+                {% if produit.promo %}
+                    <div class="detail-value" style="font-size:0.85rem; margin-top:0.25rem;">
+                        Soit {{ (produit.prix * (100 - produit.promo) / 100)|number_format(2, ',', ' ') }} DT après remise
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="detail-group">
+                <div class="detail-label">Description</div>
+                <div class="description">
+                    {{ produit.description|nl2br }}
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="{{ path('admin_app_admin_produits_index') }}" class="btn btn-back">← Retour à la liste</a>
+                <a href="{{ path('admin_app_admin_produits_edit', {'id': produit.id}) }}" class="btn btn-edit"> Modifier</a>
+                {{ include('admin_produits/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

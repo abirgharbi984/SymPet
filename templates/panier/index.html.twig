@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon Panier – SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/panier.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<h1 class="page-title">🛒 Mon Panier</h1>
+{% for message in app.flashes('success') %}
+    <div class="flash flash-success">{{ message }}</div>
+{% endfor %}
+
+{% if lignes is empty %}
+    <div class="panier-vide">
+        <div class="panier-vide-icon">🛒</div>
+        <h2>Votre panier est vide</h2>
+        <p>Découvrez nos produits et ajoutez-en à votre panier.</p>
+        <a href="{{ path('list_produit') }}" class="btn-continuer">
+            Continuer mes achats →
+        </a>
+    </div>
+{% else %}
+
+<div class="panier-layout">
+    <div class="panier-articles">
+        <div class="panier-header">
+            <span>Produit</span>
+            <span>Prix unitaire</span>
+            <span>Quantité</span>
+            <span>Sous-total</span>
+            <span></span>
+        </div>
+        {% for ligne in lignes %}
+        <div class="panier-ligne">
+            <div class="ligne-produit">
+                <img src="{{ asset(ligne.produit.image) }}" alt="{{ ligne.produit.nom }}" class="ligne-image">
+                <div>
+                    <div class="ligne-nom">{{ ligne.produit.nom }}</div>
+                    {% if ligne.produit.categorie %}
+                        <div class="ligne-cat">{{ ligne.produit.categorie.nom }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="ligne-prix">{{ ligne.produit.prix }} DT</div>
+            <form method="POST"
+                  action="{{ path('app_panier_modifier', {id: ligne.produit.id}) }}"
+                  class="ligne-quantite-form">
+                <button type="submit" name="quantite" value="{{ ligne.quantite - 1 }}" class="btn-qty">−</button>
+                <span class="qty-valeur">{{ ligne.quantite }}</span>
+                <button type="submit" name="quantite" value="{{ ligne.quantite + 1 }}" class="btn-qty"
+                    {% if ligne.quantite >= ligne.produit.stock %}disabled{% endif %}>
+                    +
+                </button>
+            </form>
+            <div class="ligne-soustotal">{{ ligne.sousTotal }} DT</div>
+
+            <form method="POST"
+                  action="{{ path('app_panier_supprimer', {id: ligne.produit.id}) }}">
+                <button type="submit" class="btn-supprimer" onclick="return confirm('Retirer cet article ?')">
+                    🗑
+                </button>
+            </form>
+
+        </div>
+        {% endfor %}
+
+        <div class="panier-actions">
+            <a href="{{ path('list_produit') }}" class="btn-continuer">
+                ← Continuer mes achats
+            </a>
+            <form method="POST" action="{{ path('app_panier_vider') }}">
+                <button type="submit" class="btn-vider" onclick="return confirm('Vider tout le panier ?')">
+                    🗑 Vider le panier
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="panier-recap">
+        <h2 class="recap-titre">Récapitulatif</h2>
+
+        <div class="recap-ligne">
+            <span>Articles ({{ nbArticles }})</span>
+            <span>{{ total }} DT</span>
+        </div>
+
+        <div class="recap-ligne">
+            <span>Livraison</span>
+            {% if total >= 30 %}
+                <span class="gratuit">Gratuite !</span>
+            {% else %}
+                <span>7,00 DT</span>
+            {% endif %}
+        </div>
+        {% if total < 30 %}
+        <div class="recap-info">
+            ➕ {{ (30 - total)|number_format(2) }} DT de plus
+            pour la livraison gratuite
+        </div>
+        {% endif %}
+        <div class="recap-separateur"></div>
+        <div class="recap-total">
+            <span>Total</span>
+            <span>
+                {% if total >= 30 %}
+                    {{ total }} DT
+                {% else %}
+                    {{ (total + 7)|number_format(2) }} DT
+                {% endif %}
+            </span>
+        </div>
+
+        <button class="btn-commander">
+             <a href="{{ path('commande_validation') }}" class="btn-commander-link"> ✔ Passer la commande </a>
+        </button>
+
+        <div class="recap-paiement">
+            <span>💳</span>
+            <span>🏦</span>
+            <span>💵</span>
+        </div>
+        <p class="recap-securise">🔒 Paiement 100% sécurisé</p>
+    </div>
+
+</div>
+{% endif %}
+
+{% endblock %}

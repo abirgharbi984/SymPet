@@ -1,0 +1,63 @@
+{# ============================================================
+   templates/base.html.twig — Layout de base Symfony
+   Toutes les pages héritent de ce template via {% extends %}
+   ============================================================ #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SymPet – La boutique de vos animaux adorés{% endblock %}</title>
+
+    {# Polices Google Fonts #}
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    {# Feuilles de style (ordre important) #}
+    <link rel="stylesheet" href="{{ asset('css/variables.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/components.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body>
+
+    {# Canvas — particules empreintes de pattes #}
+    <canvas id="hero-canvas"></canvas>
+
+    {# Cursor glow #}
+    <div id="cursor-glow"></div>
+
+    {# Navbar #}
+    {% include 'components/navbar.html.twig' %}
+
+    {# Bouton retour en haut #}
+    <button class="scroll-top" id="scrollTop"
+            onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    {# Contenu principal #}
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    {# Scripts JS #}
+    
+
+    {% block javascripts %}<script src="{{ asset('js/navigation.js') }}"></script>
+    <script src="{{ asset('js/mouse.js') }}"></script>
+    <script src="{{ asset('js/particles.js') }}"></script>{% endblock %}
+</body>
+</html>
+    
+    {#--------------------- REgister---------------------------#}
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">
+        {{ message }}
+    </div>
+{% endfor %}
+  
+</body>
+</html>
+
+

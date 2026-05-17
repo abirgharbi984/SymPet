@@ -1,0 +1,32 @@
+{# templates/partials/_pagination.html.twig #}
+
+{% if totalPages > 1 %}
+<div class="pagination" aria-label="Pagination">
+
+    {% if page > 1 %}
+        <a href="{{ path(route, params|merge({'page': page - 1})) }}" class="page-btn">&#8592;</a>
+    {% else %}
+        <span class="page-btn disabled">&#8592;</span>
+    {% endif %}
+
+    {% for i in 1..totalPages %}
+        {% if i == 1 or i == totalPages or (i >= page - 2 and i <= page + 2) %}
+            {% if loop.index > 1 and i > prevI + 1 %}
+                <span class="page-dots">…</span>
+            {% endif %}
+            <a href="{{ path(route, params|merge({'page': i})) }}"
+               class="page-btn {% if i == page %}active{% endif %}">
+                {{ i }}
+            </a>
+            {% set prevI = i %}
+        {% endif %}
+    {% endfor %}
+
+    {% if page < totalPages %}
+        <a href="{{ path(route, params|merge({'page': page + 1})) }}" class="page-btn">&#8594;</a>
+    {% else %}
+        <span class="page-btn disabled">&#8594;</span>
+    {% endif %}
+
+</div>
+{% endif %}

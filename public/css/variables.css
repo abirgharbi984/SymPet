@@ -1,0 +1,14 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream:         #FDF8F2;
+      --warm-brown:    #3D2B1F;
+      --accent-orange: #E8723A;
+      --accent-green:  #4A7C59;
+      --soft-beige:    #F5ECD7;
+      --muted:         #8A7060;
+      --card-bg:       #FFFAF5;
+      --border:        rgba(61, 43, 31, 0.12);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--warm-brown); overflow-x: hidden; }

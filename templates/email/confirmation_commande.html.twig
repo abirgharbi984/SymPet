@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #333; }
+  .wrapper { max-width: 600px; margin: 30px auto; background: #fff;
+             border-radius: 16px; overflow: hidden;
+             box-shadow: 0 4px 24px rgba(0,0,0,.10); }
+  .header { background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 36px 40px; text-align: center; color: #fff; }
+  .header .logo { font-size: 28px; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+  .header h1 { font-size: 20px; font-weight: 400; opacity: .9; }
+  .body { padding: 36px 40px; }
+  .greeting { font-size: 16px; margin-bottom: 20px; }
+  .badge-pending { display: inline-block; background: #fff3cd; color: #856404;
+                   padding: 6px 16px; border-radius: 20px; font-size: 13px;
+                   font-weight: 600; margin-bottom: 24px; }
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .info-table td { padding: 10px 14px; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+  .info-table td:first-child { color: #666; width: 40%; }
+  .info-table td:last-child { font-weight: 600; }
+  .articles-title { font-size: 15px; font-weight: 700; color: #444;
+                    margin-bottom: 12px; padding-bottom: 8px;
+                    border-bottom: 2px solid #ff6b6b; }
+  .articles-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .articles-table th { background: #f8f9fa; padding: 10px 12px;
+                       font-size: 13px; color: #555; text-align: left; }
+  .articles-table th:last-child, .articles-table td:last-child { text-align: right; }
+  .articles-table td { padding: 10px 12px; font-size: 14px;
+                        border-bottom: 1px solid #f5f5f5; }
+  .articles-table tfoot td { font-weight: 700; font-size: 16px;
+                              background: #f8f9fa; padding: 12px; }
+  .total-amount { color: #ee5a24; font-size: 18px !important; }
+  .cta-block { text-align: center; margin: 32px 0 24px; }
+  .btn-cta { display: inline-block; background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+             color: #fff !important; padding: 16px 40px; border-radius: 12px;
+             text-decoration: none; font-weight: 700; font-size: 16px;
+             letter-spacing: .3px; }
+  .cta-note { font-size: 12px; color: #aaa; margin-top: 10px; }
+  .note { font-size: 13px; color: #888; line-height: 1.6; }
+  .footer { background: #f8f9fa; padding: 20px 40px; text-align: center;
+            font-size: 12px; color: #aaa; }
+  .footer strong { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="logo">🐾 SymPet</div>
+    <h1>Votre commande est en attente de confirmation</h1>
+  </div>
+
+  <div class="body">
+    <p class="greeting">
+      Bonjour {{ commande.user.prenom ?? commande.user.email }},
+    </p>
+    <p style="margin-bottom:20px;font-size:15px;">
+      Nous avons bien enregistré votre commande. Pour finaliser et procéder au paiement,
+      veuillez cliquer sur le bouton ci-dessous.
+    </p>
+
+    <div class="badge-pending">⏳ En attente de votre confirmation</div>
+
+    <table class="info-table">
+      <tr>
+        <td>Numéro de commande</td>
+        <td>{{ commande.reference }}</td>
+      </tr>
+      <tr>
+        <td>Date</td>
+        <td>{{ commande.createdAt|date('d/m/Y à H:i') }}</td>
+      </tr>
+      <tr>
+        <td>Montant total</td>
+        <td style="color:#ee5a24;">{{ commande.total|number_format(2, ',', ' ') }} DT</td>
+      </tr>
+    </table>
+
+    <div class="articles-title">🛍️ Récapitulatif de votre commande</div>
+
+    <table class="articles-table">
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th style="text-align:center">Qté</th>
+          <th style="text-align:right">Prix unit.</th>
+          <th>Sous-total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ligne in commande.lignes %}
+        <tr>
+          <td>{{ ligne.nomProduit }}</td>
+          <td style="text-align:center">{{ ligne.quantite }}</td>
+          <td style="text-align:right">{{ ligne.prixUnitaire|number_format(2, ',', ' ') }} DT</td>
+          <td style="text-align:right">{{ ligne.sousTotal|number_format(2, ',', ' ') }} DT</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" style="text-align:right">Total TTC</td>
+          <td class="total-amount" style="text-align:right">
+            {{ commande.total|number_format(2, ',', ' ') }} DT
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="cta-block">
+      <a href="{{ lienConfirmation }}" class="btn-cta">
+        🔒 Procéder au paiement
+      </a>
+      <p class="cta-note">Ce lien vous ramène directement sur le site SymPet. Ne le partagez pas.</p>
+    </div>
+
+    <p class="note">
+      Pour toute question concernant votre commande, contactez-nous en mentionnant
+      la référence <strong>{{ commande.reference }}</strong>.
+    </p>
+  </div>
+
+  <div class="footer">
+    <p>© {{ "now"|date("Y") }} <strong>SymPet</strong> — Tous droits réservés</p>
+    <p style="margin-top:6px;">Cet email a été envoyé automatiquement, merci de ne pas y répondre.</p>
+  </div>
+
+</div>
+</body>
+</html>

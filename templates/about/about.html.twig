@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos — SymPet{% endblock %}
+
+{% block body %}
+
+<div class="page-hero">
+    <div class="section-tag">Notre histoire</div>
+    <div class="section-title">À propos de SymPet 🐾</div>
+    <p style="color:var(--muted); max-width:520px; margin:.8rem auto 0; font-size:1.05rem; line-height:1.7;">
+        Née d'une passion profonde pour les animaux, SymPet est la première
+        plateforme e-commerce tunisienne 100% dédiée à vos compagnons.
+    </p>
+</div>
+
+
+<div class="about-story">
+
+    <div class="about-visual">
+        <div class="about-img-main">🐾</div>
+        <div class="about-img-float">❤️</div>
+    </div>
+
+    <div>
+        <div class="section-tag">2025 – Aujourd'hui</div>
+        <div class="section-title">L'amour des animaux, en ligne</div>
+        <p class="section-sub">
+            SymPet est née en 2025 d'un constat simple : les propriétaires d'animaux
+            méritent une boutique pensée pour eux, avec des produits de qualité
+            et une expérience fluide.
+        </p>
+        <p style="color:var(--muted); font-size:1rem; line-height:1.7; margin-top:1rem;">
+            Notre équipe sélectionne rigoureusement chaque produit pour garantir
+            la santé et le bonheur de vos compagnons.
+        </p>
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="{{ path('app_contact') }}" class="btn-primary">Nous contacter →</a>
+            <a href="{{ path('app_boutique') }}" class="btn-outline">Voir la boutique</a>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="about-stats-strip reveal">
+    <div class="ast-item">
+        <div class="ast-num">500+</div>
+        <div class="ast-label">Produits référencés</div>
+    </div>
+    <div class="ast-item">
+        <div class="ast-num">2 000+</div>
+        <div class="ast-label">Clients satisfaits</div>
+    </div>
+    <div class="ast-item">
+        <div class="ast-num">24h</div>
+        <div class="ast-label">Délai de livraison</div>
+    </div>
+    <div class="ast-item">
+        <div class="ast-num">4.9★</div>
+        <div class="ast-label">Note Trustpilot</div>
+    </div>
+</div>
+
+
+<section class="reveal" style="padding:6rem 4rem;">
+    <div style="text-align:center; margin-bottom:1rem;">
+        <div class="section-tag">Nos valeurs</div>
+        <div class="section-title">Ce qui nous guide chaque jour</div>
+    </div>
+
+    <div class="why-grid values-grid" style="margin-top:3rem;">
+        <div class="why-card reveal">
+            <div class="why-icon" style="background:var(--accent-green);">🌿</div>
+            <h3>Qualité avant tout</h3>
+            <p>Chaque produit est testé et validé par des vétérinaires partenaires avant d'entrer dans notre catalogue.</p>
+        </div>
+        <div class="why-card reveal">
+            <div class="why-icon">🤝</div>
+            <h3>Confiance &amp; transparence</h3>
+            <p>Des fiches produits complètes, des avis authentiques et une politique de retour claire et honnête.</p>
+        </div>
+        <div class="why-card reveal">
+            <div class="why-icon">🐾</div>
+            <h3>Passion animale</h3>
+            <p>Nous sommes tous des propriétaires d'animaux. Leur bien-être, c'est notre moteur quotidien.</p>
+        </div>
+    </div>
+</section>
+
+
+{% include 'components/footer.html.twig' %}
+
+{% endblock %}

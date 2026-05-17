@@ -1,0 +1,140 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes Notifications – SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .notif-page-wrap {
+            max-width: 750px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .notif-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .notif-page-header h1 {
+            font-size: 1.6rem;
+            margin: 0;
+        }
+
+        .btn-tout-lire {
+            background: #e8723a;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: .85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .btn-tout-lire:hover { background: #d4622a; }
+
+        /* ── Carte notification ────────────────────────────── */
+        .notif-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: .75rem;
+            transition: opacity .2s, box-shadow .2s;
+            text-decoration: none;
+            color: inherit;
+        }
+        .notif-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.07); }
+        .notif-card.lue   { opacity: .5; }
+
+        .notif-card-left { font-size: 1.8rem; flex-shrink: 0; }
+
+        .notif-card-body { flex: 1; }
+        .notif-card-msg  { font-size: .95rem; margin-bottom: .3rem; line-height: 1.5; }
+        .notif-card-meta {
+            font-size: .78rem;
+            color: #718096;
+            display: flex;
+            gap: .75rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge-type {
+            font-size: .7rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-nouveau_produit { background: #c6f6d5; color: #276749; }
+        .badge-promo           { background: #fde8d8; color: #c05621; }
+
+        .notif-empty {
+            text-align: center;
+            padding: 4rem 0;
+            color: #718096;
+        }
+        .notif-empty span { font-size: 3rem; display: block; margin-bottom: .75rem; }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="notif-page-wrap">
+    <div class="notif-page-header">
+        <h1>Mes notifications</h1>
+        {% if nbNonLues > 0 %}
+            <form method="POST" action="{{ path('client_notif_tout_lire') }}">
+                <button type="submit" class="btn-tout-lire">✓ Tout marquer comme lu</button>
+            </form>
+        {% endif %}
+    </div>
+
+    {% if notifications is empty %}
+        <div class="notif-empty">
+            Aucune notification pour le moment.<br>
+            <small>Revenez quand un nouveau produit ou une promo sera disponible !</small>
+        </div>
+    {% else %}
+        {% for notif in notifications %}
+            {% set href = notif.lienProduitSlug ? path('detail_produit', {id: notif.lienProduitSlug}) : '#' %}
+            <a href="{{ href }}" class="notif-card {% if notif.lu %}lue{% endif %}" id="notif-{{ notif.id }}" onclick="marquerLue(event, {{ notif.id }}, '{{ href }}')">
+                <div class="notif-card-left">{{ notif.type.icone() }}</div>
+                <div class="notif-card-body">
+                    <div class="notif-card-msg">{{ notif.message }}</div>
+                    <div class="notif-card-meta">
+                        <span class="badge-type badge-{{ notif.type.value }}">{{ notif.type.label() }}</span>
+                        <span>{{ notif.createdAt|date('d/m/Y à H:i') }}</span>
+                        {% if notif.lu %}
+                            <span style="color:#38a169;">✓ Lue</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<script>
+async function marquerLue(e, id, href) {
+    e.preventDefault();
+
+    const card = document.getElementById('notif-' + id);
+    if (card && !card.classList.contains('lue')) {
+        await fetch(`/notifications/${id}/lire`, { method: 'POST' });
+        card.classList.add('lue');
+    }
+
+    // Redirige vers le produit après un court délai
+    if (href && href !== '#') {
+        setTimeout(() => { window.location.href = href; }, 150);
+    }
+}
+</script>
+{% endblock %}

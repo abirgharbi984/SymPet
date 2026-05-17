@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Validation du panier | SymPet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/validation.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="commande-container">
+
+    {# Fil d'Ariane #}
+    <div class="stepper">
+        <div class="step active">
+            <div class="step-circle">1</div>
+            <span>Validation</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-circle">2</div>
+            <span>Paiement</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+            <div class="step-circle">3</div>
+            <span>Confirmation</span>
+        </div>
+    </div>
+
+    <div class="commande-card">
+        <div class="commande-header">
+            <h1>📦 Récapitulatif de votre commande</h1>
+        </div>
+
+        <div class="cart-table-wrapper">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th class="text-center">Quantité</th>
+                        <th class="text-right">Prix unitaire</th>
+                        <th class="text-right">Sous-total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>
+                            <div class="produit-info">
+                                {% if item.produit.image %}
+                                    <img src="{{ asset(item.produit.image) }}"
+                                         alt="{{ item.produit.nom }}" class="produit-thumb">
+                                {% endif %}
+                                <strong>{{ item.produit.nom }}</strong>
+                            </div>
+                        </td>
+                        <td class="text-center">{{ item.quantite }}</td>
+                        <td class="text-right">{{ item.produit.prix|number_format(2, ',', ' ') }} DT</td>
+                        <td class="text-right">{{ item.sousTotal|number_format(2, ',', ' ') }} DT</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-right total-label">Total TTC</td>
+                        <td class="text-right total-amount">{{ total|number_format(2, ',', ' ') }} DT</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        {# Livraison - Bloc amélioré #}
+        <div class="delivery-summary">
+            <div class="delivery-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </div>
+            <div class="delivery-details">
+                <h3>Livraison & contact</h3>
+                <p><strong>Email :</strong> {{ app.user.email }}</p>
+                <p><strong>Adresse de livraison :</strong> {{ app.user.adresse }}</p>
+                <p><strong>Mode de livraison :</strong> Colissimo ✨ Livraison offerte</p>
+            </div>
+        </div>
+
+        <form method="post" action="{{ path('commande_passer') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('passer_commande') }}">
+            <div class="commande-actions">
+                <a href="{{ path('app_panier') }}" class="btn-retour">
+                    ← Retour au panier
+                </a>
+                <button type="submit" class="btn-commande">
+                    <span>Confirmer la commande</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

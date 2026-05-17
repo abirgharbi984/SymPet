@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact — SymPet{% endblock %}
+
+{% block body %}
+
+<div class="page-hero">
+    <div class="section-tag">Nous sommes là pour vous</div>
+    <div class="section-title">Contactez-nous 💬</div>
+    <p style="color:var(--muted); max-width:480px; margin:.8rem auto 0; font-size:1.05rem; line-height:1.7;">
+        Une question, une réclamation ou juste envie de nous dire bonjour ?
+        On vous répond en moins de 24h.
+    </p>
+</div>
+
+<div class="contact-section">
+    <div class="contact-info">
+        <div class="section-tag">Informations</div>
+        <div class="section-title">On adore avoir<br>de vos nouvelles</div>
+        <p class="section-sub">
+            Notre équipe est prête à vous aider pour tout ce qui concerne
+            vos commandes, nos produits, ou le bien-être de vos animaux.
+        </p>
+
+        <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div>
+                <h4>Adresse</h4>
+                <p>12 Rue des Animaux, Rades<br>Tunis, Tunisie</p>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div>
+                <h4>Téléphone</h4>
+                <p>+216 71 000 000<br>Lun–Ven · 9h00 – 18h00</p>
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <div>
+                <h4>Email</h4>
+                <p>contact@sympet.tn<br>Réponse sous 24h</p>
+            </div>
+        </div>
+    </div>
+    <div class="contact-form">
+        <div class="section-tag">Formulaire de contact</div>
+        <p class="contact-form-title">Envoyer un message</p>
+
+        <form action="{{ path('app_contact_submit') }}" method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('contact') }}">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Mohamed" required>
+                </div>
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" placeholder="Ben Ali" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="vous@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sujet">Sujet</label>
+                <select id="sujet" name="sujet">
+                    <option value="">Choisir un sujet...</option>
+                    <option value="produit">Question sur un produit</option>
+                    <option value="commande">Suivi de commande</option>
+                    <option value="retour">Retour / Remboursement</option>
+                    <option value="partenariat">Partenariat</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Décrivez votre demande..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary"
+                    style="width:100%; justify-content:center; border-radius:10px;">
+                Envoyer le message
+            </button>
+        </form>
+        {% for message in app.flashes('success') %}
+            <div style="margin-top:1rem; padding:1rem; background:var(--accent-green); color:#fff; border-radius:10px; text-align:center;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% include 'components/footer.html.twig' %}
+
+{% endblock %}

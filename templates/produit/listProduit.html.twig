@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Boutique – SymPet{% endblock %}
+
+{% block body %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/produit.css') }}">
+{% endblock %}
+
+<h1 class="page-title">La liste des produits</h1>
+{% for message in app.flashes('success') %}
+    <div class="flash flash-success">{{ message }}</div>
+{% endfor %}
+{% for message in app.flashes('error') %}
+    <div class="flash flash-error">{{ message }}</div>
+{% endfor %}
+
+<form method="GET" action="{{ path('list_produit') }}" class="form-recherche">
+    <input type="text" name="q" placeholder=" Rechercher par produit ou catégorie..." value="{{ terme }}" class="input-recherche">
+
+    <select name="tri" class="select-tri">
+        <option value="" {% if tri == '' %}selected{% endif %}>Trier par...</option>
+        <option value="prix_asc"  {% if tri == 'prix_asc'  %}selected{% endif %}>Prix croissant ↑</option>
+        <option value="prix_desc" {% if tri == 'prix_desc' %}selected{% endif %}>Prix décroissant ↓</option>
+        <option value="promo"     {% if tri == 'promo'     %}selected{% endif %}>Produits en solde </option>
+    </select>
+
+    <button type="submit" class="btn-recherche">Rechercher</button>
+    {% if terme or tri != '' %}
+        <a href="{{ path('list_produit') }}" class="btn-reset">Effacer</a>
+    {% endif %}
+</form>
+
+{% if terme %}
+    {% if produits is empty %}
+        <p class="vide">
+            Aucun résultat pour <strong>"{{ terme }}"</strong>
+        </p>
+    {% else %}
+        <p class="compteur">
+            {{ produits|length }} résultat(s) pour
+            <strong>"{{ terme }}"</strong>
+        </p>
+    {% endif %}
+{% endif %}
+
+{% if produits is empty %}
+  <p class="vide">Aucun produit disponible pour le moment.</p>
+{% else %}
+
+  <div class="produits-grid">
+    {% for prod in produits %}
+      <div class="carte-produit">
+        <img src="{{ prod.image }}" alt="{{ prod.nom }}" class="produit-image">
+        <div class="produit-body">
+          <div class="produit-badges">
+
+            {% if prod.stock > 0 %}
+              <span class="badge-stock en-stock">En stock</span>
+            {% else %}
+              <span class="badge-stock rupture">Rupture de stock</span>
+            {% endif %}
+
+            {% if prod.promo > 0 %}
+              <span class="badge-promo">-{{ prod.promo }}% Promo</span>
+            {% endif %}
+
+          </div>
+          <div class="produit-nom">{{ prod.nom }}</div>
+          <div class="produit-prix">
+            {% if prod.promo > 0 %}
+              <span class="prix-barre">{{ prod.prix }} DT</span>
+              <span class="prix-promo">{{ (prod.prix * (1 - prod.promo / 100))|round(2) }} DT</span>
+            {% else %}
+              {{ prod.prix }} DT
+            {% endif %}
+          </div>
+
+          <div class="btn-grp">
+            <form method="POST" action="{{ path('app_panier_ajouter', {id: prod.id}) }}">
+                <button type="submit" 
+                    {% if prod.stock > 0 %} class="btn-panier"
+                    {% else %} class="btn-panier btn-disable"
+                    {% endif %}>
+                    Ajouter au panier
+                </button>
+            </form>
+            <a href="{{ path('detail_produit', {'id': prod.id}) }}" class="btn-detail">Voir Détails</a>
+        </div>
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+  {{ include('partials/_pagination.html.twig') }}
+{% endif %}
+{% endblock %}
