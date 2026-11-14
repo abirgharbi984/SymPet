@@ -20,8 +20,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_ADMIN')]
 class AdminHistoriqueController extends AbstractController
 {
-    // ══════════════════════════════════════════════════════════════════════
-    //  HISTORIQUE DES COMMANDES
+    
     // ══════════════════════════════════════════════════════════════════════
     #[Route('/historique', name: 'historique', methods: ['GET'])]
     public function historique(
@@ -91,8 +90,7 @@ class AdminHistoriqueController extends AbstractController
         ]);
     }
 
-    // ══════════════════════════════════════════════════════════════════════
-    //  EXPORT PDF DES STATISTIQUES
+    
     // ══════════════════════════════════════════════════════════════════════
     #[Route('/statistiques/export-pdf', name: 'stats_export_pdf', methods: ['GET'])]
     public function exportStatsPdf(

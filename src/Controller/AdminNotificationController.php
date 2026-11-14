@@ -38,7 +38,7 @@ class AdminNotificationController extends AbstractController
     #[Route('/{id}/lire', name: 'lire', methods: ['POST'])]
     public function lire(Notification $notification): JsonResponse
     {
-        $this->notifService->marquerLueAdmin($notification);  // ← méthode renommée
+        $this->notifService->marquerLueAdmin($notification); 
 
         return $this->json(['success' => true, 'nbNonLues' => $this->notifRepo->compterNonLues()]);
     }
@@ -46,7 +46,7 @@ class AdminNotificationController extends AbstractController
     #[Route('/tout-lire', name: 'tout_lire', methods: ['POST'])]
     public function toutLire(): Response
     {
-        $this->notifService->marquerToutesLuesAdmin();  // ← méthode renommée
+        $this->notifService->marquerToutesLuesAdmin(); 
 
         $this->addFlash('success', 'Toutes les notifications ont été marquées comme lues.');
 

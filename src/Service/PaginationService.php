@@ -22,7 +22,7 @@ class PaginationService
             ->getSingleScalarResult();
 
         $totalPages = (int) ceil($total / $this->parPage);
-        $page       = max(1, min($page, max(1, $totalPages)));
+        $page = max(1, min($page, max(1, $totalPages)));
 
         $resultats = $qb
             ->setFirstResult(($page - 1) * $this->parPage)
